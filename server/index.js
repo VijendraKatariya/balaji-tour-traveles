@@ -5,6 +5,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { searchLocations, calculateRouteDistance } from './services/geoService.js';
+import { dbService } from './services/db.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -18,6 +19,10 @@ const JSON_LIMIT = process.env.JSON_LIMIT || '25mb';
 const DB_PATH = process.env.DB_PATH
   ? path.resolve(__dirname, process.env.DB_PATH)
   : path.join(__dirname, 'data', 'db.json');
+
+const MONGODB_URI = process.env.MONGODB_URI || '';
+const MONGODB_SRV_URI = process.env.MONGODB_SRV_URI || '';
+const MONGODB_DB_NAME = process.env.MONGODB_DB_NAME || 'balaji_tour';
 
 const CLIENT_PUBLIC_DIR = process.env.CLIENT_PUBLIC_DIR
   ? path.resolve(__dirname, process.env.CLIENT_PUBLIC_DIR)
@@ -45,15 +50,8 @@ app.use(cors(corsOptions));
 app.use(express.json({ limit: JSON_LIMIT }));
 app.use(express.urlencoded({ limit: JSON_LIMIT, extended: true }));
 
-// Helper functions to read & persist JSON database
-function readDB() {
-  const raw = fs.readFileSync(DB_PATH, 'utf-8');
-  return JSON.parse(raw);
-}
-
-function writeDB(data) {
-  fs.writeFileSync(DB_PATH, JSON.stringify(data, null, 2), 'utf-8');
-}
+const asyncHandler = (fn) => (req, res, next) =>
+  Promise.resolve(fn(req, res, next)).catch(next);
 
 function generateId(prefix) {
   const random = Math.floor(1000 + Math.random() * 9000);
@@ -62,41 +60,52 @@ function generateId(prefix) {
 
 // Health check
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', service: 'Balaji Tour & Travels API', timestamp: new Date().toISOString() });
+  res.json({
+    status: 'ok',
+    service: 'Balaji Tour & Travels API',
+    database: dbService.getStatus(),
+    timestamp: new Date().toISOString(),
+  });
 });
 
 // Dashboard stats
-app.get('/api/stats', (req, res) => {
-  const db = readDB();
-  const totalRevenue = db.bookings
+app.get('/api/stats', asyncHandler(async (req, res) => {
+  const [packages, vehicles, bookings, reviews, inquiries] = await Promise.all([
+    dbService.getAll('packages'),
+    dbService.getAll('vehicles'),
+    dbService.getAll('bookings'),
+    dbService.getAll('reviews'),
+    dbService.getAll('inquiries'),
+  ]);
+
+  const totalRevenue = bookings
     .filter((b) => b.status !== 'cancelled')
     .reduce((sum, b) => sum + (Number(b.estimatedAmount) || 0), 0);
 
-  const totalAvailableCars = db.vehicles.reduce((sum, v) => sum + (Number(v.availableCount) || 0), 0);
-  const totalFleetCars = db.vehicles.reduce((sum, v) => sum + (Number(v.totalFleet) || Number(v.availableCount) || 4), 0);
-  const onlineDrivers = db.vehicles.filter((v) => (v.driverStatus || 'online') === 'online').length;
-  const onTripCars = db.vehicles.filter((v) => v.status === 'on_trip' || v.driverStatus === 'on_trip').length;
+  const totalAvailableCars = vehicles.reduce((sum, v) => sum + (Number(v.availableCount) || 0), 0);
+  const totalFleetCars = vehicles.reduce((sum, v) => sum + (Number(v.totalFleet) || Number(v.availableCount) || 4), 0);
+  const onlineDrivers = vehicles.filter((v) => (v.driverStatus || 'online') === 'online').length;
+  const onTripCars = vehicles.filter((v) => v.status === 'on_trip' || v.driverStatus === 'on_trip').length;
 
   res.json({
-    totalPackages: db.packages.length,
-    totalVehicles: db.vehicles.length,
+    totalPackages: packages.length,
+    totalVehicles: vehicles.length,
     totalAvailableCars,
     totalFleetCars,
     onlineDrivers,
     onTripCars,
-    totalBookings: db.bookings.length,
-    pendingBookings: db.bookings.filter((b) => b.status === 'pending').length,
-    confirmedBookings: db.bookings.filter((b) => b.status === 'confirmed').length,
-    openInquiries: db.inquiries.filter((i) => i.status === 'open').length,
-    totalReviews: db.reviews.length,
+    totalBookings: bookings.length,
+    pendingBookings: bookings.filter((b) => b.status === 'pending').length,
+    confirmedBookings: bookings.filter((b) => b.status === 'confirmed').length,
+    openInquiries: inquiries.filter((i) => i.status === 'open').length,
+    totalReviews: reviews.length,
     estimatedRevenue: totalRevenue,
   });
-});
+}));
 
 // ==================== TOUR PACKAGES ====================
-app.get('/api/packages', (req, res) => {
-  const db = readDB();
-  let items = [...db.packages];
+app.get('/api/packages', asyncHandler(async (req, res) => {
+  let items = await dbService.getAll('packages');
   const { category, search, maxPrice, sort } = req.query;
 
   if (category && category !== 'all') {
@@ -134,17 +143,15 @@ app.get('/api/packages', (req, res) => {
   }
 
   res.json(items);
-});
+}));
 
-app.get('/api/packages/:id', (req, res) => {
-  const db = readDB();
-  const pkg = db.packages.find((p) => p.id === req.params.id || p.slug === req.params.id);
+app.get('/api/packages/:id', asyncHandler(async (req, res) => {
+  const pkg = await dbService.findPackageByIdOrSlug(req.params.id);
   if (!pkg) return res.status(404).json({ error: 'Package not found' });
   res.json(pkg);
-});
+}));
 
-app.post('/api/packages', (req, res) => {
-  const db = readDB();
+app.post('/api/packages', asyncHandler(async (req, res) => {
   const body = req.body;
 
   if (!body.titleEn || !body.price) {
@@ -204,20 +211,16 @@ app.post('/api/packages', (req, res) => {
     },
   };
 
-  db.packages.unshift(newPkg);
-  writeDB(db);
+  await dbService.insert('packages', newPkg);
   res.status(201).json(newPkg);
-});
+}));
 
-app.put('/api/packages/:id', (req, res) => {
-  const db = readDB();
-  const idx = db.packages.findIndex((p) => p.id === req.params.id);
-  if (idx === -1) return res.status(404).json({ error: 'Package not found' });
+app.put('/api/packages/:id', asyncHandler(async (req, res) => {
+  const existing = await dbService.findOne('packages', { id: req.params.id });
+  if (!existing) return res.status(404).json({ error: 'Package not found' });
 
-  const existing = db.packages[idx];
   const body = req.body;
-
-  db.packages[idx] = {
+  const updated = {
     ...existing,
     category: body.category ?? existing.category,
     featured: body.featured !== undefined ? Boolean(body.featured) : existing.featured,
@@ -242,20 +245,17 @@ app.put('/api/packages/:id', (req, res) => {
     },
   };
 
-  writeDB(db);
-  res.json(db.packages[idx]);
-});
+  const saved = await dbService.replaceById('packages', req.params.id, updated);
+  res.json(saved);
+}));
 
-app.delete('/api/packages/:id', (req, res) => {
-  const db = readDB();
-  const prevLen = db.packages.length;
-  db.packages = db.packages.filter((p) => p.id !== req.params.id);
-  if (db.packages.length === prevLen) {
+app.delete('/api/packages/:id', asyncHandler(async (req, res) => {
+  const deleted = await dbService.deleteById('packages', req.params.id);
+  if (!deleted) {
     return res.status(404).json({ error: 'Package not found' });
   }
-  writeDB(db);
   res.json({ success: true });
-});
+}));
 
 // ==================== IMAGE UPLOAD ====================
 app.post('/api/upload-image', (req, res) => {
@@ -265,7 +265,6 @@ app.post('/api/upload-image', (req, res) => {
       return res.status(400).json({ error: 'Image data is required' });
     }
 
-    // Check if it's a base64 data URL
     if (image.startsWith('data:image/')) {
       const matches = image.match(/^data:image\/([a-zA-Z0-9-+]+);base64,(.+)$/);
       if (matches && matches.length === 3) {
@@ -288,7 +287,6 @@ app.post('/api/upload-image', (req, res) => {
       }
     }
 
-    // If it's already an external URL or direct path, return as is
     res.json({ url: image });
   } catch (err) {
     console.error('Image upload error:', err);
@@ -300,17 +298,15 @@ app.post('/api/upload-image', (req, res) => {
 });
 
 // ==================== VEHICLES / FLEET ====================
-app.get('/api/vehicles', (req, res) => {
-  const db = readDB();
-  let items = [...db.vehicles];
+app.get('/api/vehicles', asyncHandler(async (req, res) => {
+  let items = await dbService.getAll('vehicles');
   if (req.query.type && req.query.type !== 'all') {
     items = items.filter((v) => v.type === req.query.type);
   }
   res.json(items);
-});
+}));
 
-app.post('/api/vehicles', (req, res) => {
-  const db = readDB();
+app.post('/api/vehicles', asyncHandler(async (req, res) => {
   const body = req.body;
   if (!body.nameEn || !body.ratePerKm) {
     return res.status(400).json({ error: 'Vehicle name and rate per km are required.' });
@@ -342,19 +338,16 @@ app.post('/api/vehicles', (req, res) => {
     },
   };
 
-  db.vehicles.push(newVehicle);
-  writeDB(db);
+  await dbService.insert('vehicles', newVehicle);
   res.status(201).json(newVehicle);
-});
+}));
 
-app.put('/api/vehicles/:id', (req, res) => {
-  const db = readDB();
-  const idx = db.vehicles.findIndex((v) => v.id === req.params.id);
-  if (idx === -1) return res.status(404).json({ error: 'Vehicle not found' });
+app.put('/api/vehicles/:id', asyncHandler(async (req, res) => {
+  const existing = await dbService.findOne('vehicles', { id: req.params.id });
+  if (!existing) return res.status(404).json({ error: 'Vehicle not found' });
 
-  const existing = db.vehicles[idx];
   const body = req.body;
-  db.vehicles[idx] = {
+  const updated = {
     ...existing,
     type: body.type ?? existing.type,
     seats: body.seats !== undefined ? Number(body.seats) : existing.seats,
@@ -378,44 +371,42 @@ app.put('/api/vehicles/:id', (req, res) => {
     },
   };
 
-  writeDB(db);
-  res.json(db.vehicles[idx]);
-});
+  const saved = await dbService.replaceById('vehicles', req.params.id, updated);
+  res.json(saved);
+}));
 
-app.patch('/api/vehicles/:id/availability', (req, res) => {
-  const db = readDB();
-  const idx = db.vehicles.findIndex((v) => v.id === req.params.id);
-  if (idx === -1) return res.status(404).json({ error: 'Vehicle not found' });
+app.patch('/api/vehicles/:id/availability', asyncHandler(async (req, res) => {
+  const existing = await dbService.findOne('vehicles', { id: req.params.id });
+  if (!existing) return res.status(404).json({ error: 'Vehicle not found' });
 
   const { availableCount, status, driverStatus, ratePerKm } = req.body;
+  const patch = {};
   if (availableCount !== undefined) {
-    db.vehicles[idx].availableCount = Math.max(0, Number(availableCount));
-    if (db.vehicles[idx].availableCount === 0) {
-      db.vehicles[idx].status = 'on_trip';
-    } else if (db.vehicles[idx].status === 'on_trip') {
-      db.vehicles[idx].status = 'available';
+    patch.availableCount = Math.max(0, Number(availableCount));
+    if (patch.availableCount === 0) {
+      patch.status = 'on_trip';
+    } else if (existing.status === 'on_trip') {
+      patch.status = 'available';
     }
   }
-  if (status !== undefined) db.vehicles[idx].status = status;
-  if (driverStatus !== undefined) db.vehicles[idx].driverStatus = driverStatus;
-  if (ratePerKm !== undefined) db.vehicles[idx].ratePerKm = Number(ratePerKm);
+  if (status !== undefined) patch.status = status;
+  if (driverStatus !== undefined) patch.driverStatus = driverStatus;
+  if (ratePerKm !== undefined) patch.ratePerKm = Number(ratePerKm);
 
-  writeDB(db);
-  res.json(db.vehicles[idx]);
-});
+  const saved = await dbService.updateFieldsById('vehicles', req.params.id, patch);
+  res.json(saved);
+}));
 
-app.delete('/api/vehicles/:id', (req, res) => {
-  const db = readDB();
-  db.vehicles = db.vehicles.filter((v) => v.id !== req.params.id);
-  writeDB(db);
+app.delete('/api/vehicles/:id', asyncHandler(async (req, res) => {
+  await dbService.deleteById('vehicles', req.params.id);
   res.json({ success: true });
-});
+}));
 
 // Dynamic Fare Calculator API
-app.post('/api/fare-estimate', (req, res) => {
-  const db = readDB();
+app.post('/api/fare-estimate', asyncHandler(async (req, res) => {
+  const vehicles = await dbService.getAll('vehicles');
   const { vehicleId, tripType = 'roundtrip', distanceKm = 300, days = 1 } = req.body;
-  const vehicle = db.vehicles.find((v) => v.id === vehicleId) || db.vehicles[0];
+  const vehicle = vehicles.find((v) => v.id === vehicleId) || vehicles[0];
   if (!vehicle) return res.status(404).json({ error: 'No vehicles available' });
 
   const safeDays = Math.max(1, Number(days) || 1);
@@ -445,7 +436,7 @@ app.post('/api/fare-estimate', (req, res) => {
     driverAllowance: driverTotal,
     totalEstimate,
   });
-});
+}));
 
 // All-India Places Autocomplete API
 app.get('/api/places/autocomplete', (req, res) => {
@@ -455,51 +446,46 @@ app.get('/api/places/autocomplete', (req, res) => {
 });
 
 // All-India Route Distance, Time & Dynamic Fare Calculation API
-app.post('/api/route-calculate', async (req, res) => {
-  try {
-    const { from = 'Jaipur', to = 'Delhi', ratePerKm = 12, tripType = 'roundtrip', days = 1, driverAllowance = DEFAULT_DRIVER_ALLOWANCE, minKmPerDay = DEFAULT_MIN_KM_PER_DAY } = req.body;
-    const route = await calculateRouteDistance(from, to);
+app.post('/api/route-calculate', asyncHandler(async (req, res) => {
+  const { from = 'Jaipur', to = 'Delhi', ratePerKm = 12, tripType = 'roundtrip', days = 1, driverAllowance = DEFAULT_DRIVER_ALLOWANCE, minKmPerDay = DEFAULT_MIN_KM_PER_DAY } = req.body;
+  const route = await calculateRouteDistance(from, to);
 
-    const safeDays = Math.max(1, Number(days) || 1);
-    const safeRate = Math.max(8, Number(ratePerKm) || 12);
-    const safeDriver = Number(driverAllowance) || DEFAULT_DRIVER_ALLOWANCE;
-    const safeMinKm = Number(minKmPerDay) || DEFAULT_MIN_KM_PER_DAY;
-    const distanceKm = route.distanceKm;
+  const safeDays = Math.max(1, Number(days) || 1);
+  const safeRate = Math.max(8, Number(ratePerKm) || 12);
+  const safeDriver = Number(driverAllowance) || DEFAULT_DRIVER_ALLOWANCE;
+  const safeMinKm = Number(minKmPerDay) || DEFAULT_MIN_KM_PER_DAY;
+  const distanceKm = route.distanceKm;
 
-    let billableKm = distanceKm;
-    if (tripType === 'roundtrip') {
-      billableKm = Math.max(distanceKm * 2, safeMinKm * safeDays);
-    } else {
-      billableKm = Math.max(distanceKm, 150);
-    }
-
-    const baseFare = Math.round(billableKm * safeRate);
-    const driverTotal = safeDriver * safeDays;
-    const totalAmount = baseFare + driverTotal;
-
-    res.json({
-      ...route,
-      tripType,
-      days: safeDays,
-      billableKm,
-      ratePerKm: safeRate,
-      baseFare,
-      driverAllowance: driverTotal,
-      totalAmount,
-    });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  let billableKm = distanceKm;
+  if (tripType === 'roundtrip') {
+    billableKm = Math.max(distanceKm * 2, safeMinKm * safeDays);
+  } else {
+    billableKm = Math.max(distanceKm, 150);
   }
-});
+
+  const baseFare = Math.round(billableKm * safeRate);
+  const driverTotal = safeDriver * safeDays;
+  const totalAmount = baseFare + driverTotal;
+
+  res.json({
+    ...route,
+    tripType,
+    days: safeDays,
+    billableKm,
+    ratePerKm: safeRate,
+    baseFare,
+    driverAllowance: driverTotal,
+    totalAmount,
+  });
+}));
 
 // ==================== BOOKINGS ====================
-app.get('/api/bookings', (req, res) => {
-  const db = readDB();
-  res.json(db.bookings);
-});
+app.get('/api/bookings', asyncHandler(async (req, res) => {
+  const bookings = await dbService.getAll('bookings');
+  res.json(bookings);
+}));
 
-app.post('/api/bookings', (req, res) => {
-  const db = readDB();
+app.post('/api/bookings', asyncHandler(async (req, res) => {
   const {
     bookingType = 'package',
     itemId,
@@ -543,40 +529,37 @@ app.post('/api/bookings', (req, res) => {
     createdAt: new Date().toISOString(),
   };
 
-  db.bookings.unshift(booking);
-  writeDB(db);
+  await dbService.insert('bookings', booking);
   res.status(201).json(booking);
-});
+}));
 
-app.patch('/api/bookings/:id', (req, res) => {
-  const db = readDB();
-  const idx = db.bookings.findIndex((b) => b.id === req.params.id);
-  if (idx === -1) return res.status(404).json({ error: 'Booking not found' });
-
+app.patch('/api/bookings/:id', asyncHandler(async (req, res) => {
   const allowed = ['pending', 'confirmed', 'completed', 'cancelled'];
+  const patch = {};
   if (req.body.status && allowed.includes(req.body.status)) {
-    db.bookings[idx].status = req.body.status;
+    patch.status = req.body.status;
   }
 
-  writeDB(db);
-  res.json(db.bookings[idx]);
-});
+  const updated = Object.keys(patch).length > 0
+    ? await dbService.updateFieldsById('bookings', req.params.id, patch)
+    : await dbService.findOne('bookings', { id: req.params.id });
 
-app.delete('/api/bookings/:id', (req, res) => {
-  const db = readDB();
-  db.bookings = db.bookings.filter((b) => b.id !== req.params.id);
-  writeDB(db);
+  if (!updated) return res.status(404).json({ error: 'Booking not found' });
+  res.json(updated);
+}));
+
+app.delete('/api/bookings/:id', asyncHandler(async (req, res) => {
+  await dbService.deleteById('bookings', req.params.id);
   res.json({ success: true });
-});
+}));
 
 // ==================== REVIEWS ====================
-app.get('/api/reviews', (req, res) => {
-  const db = readDB();
-  res.json(db.reviews);
-});
+app.get('/api/reviews', asyncHandler(async (req, res) => {
+  const reviews = await dbService.getAll('reviews');
+  res.json(reviews);
+}));
 
-app.post('/api/reviews', (req, res) => {
-  const db = readDB();
+app.post('/api/reviews', asyncHandler(async (req, res) => {
   const { name, city = 'India', rating = 5, packageName = 'Balaji Tour & Travels', comment } = req.body;
   if (!name || !comment) {
     return res.status(400).json({ error: 'Name and review comment are required.' });
@@ -592,26 +575,22 @@ app.post('/api/reviews', (req, res) => {
     createdAt: new Date().toISOString(),
   };
 
-  db.reviews.unshift(review);
-  writeDB(db);
+  await dbService.insert('reviews', review);
   res.status(201).json(review);
-});
+}));
 
-app.delete('/api/reviews/:id', (req, res) => {
-  const db = readDB();
-  db.reviews = db.reviews.filter((r) => r.id !== req.params.id);
-  writeDB(db);
+app.delete('/api/reviews/:id', asyncHandler(async (req, res) => {
+  await dbService.deleteById('reviews', req.params.id);
   res.json({ success: true });
-});
+}));
 
 // ==================== CONTACT INQUIRIES ====================
-app.get('/api/inquiries', (req, res) => {
-  const db = readDB();
-  res.json(db.inquiries);
-});
+app.get('/api/inquiries', asyncHandler(async (req, res) => {
+  const inquiries = await dbService.getAll('inquiries');
+  res.json(inquiries);
+}));
 
-app.post('/api/inquiries', (req, res) => {
-  const db = readDB();
+app.post('/api/inquiries', asyncHandler(async (req, res) => {
   const { name, phone, email = '', subject = 'General Inquiry', message } = req.body;
   if (!name || !phone || !message) {
     return res.status(400).json({ error: 'Name, phone, and message are required.' });
@@ -628,29 +607,28 @@ app.post('/api/inquiries', (req, res) => {
     createdAt: new Date().toISOString(),
   };
 
-  db.inquiries.unshift(inquiry);
-  writeDB(db);
+  await dbService.insert('inquiries', inquiry);
   res.status(201).json(inquiry);
-});
+}));
 
-app.patch('/api/inquiries/:id', (req, res) => {
-  const db = readDB();
-  const idx = db.inquiries.findIndex((i) => i.id === req.params.id);
-  if (idx === -1) return res.status(404).json({ error: 'Inquiry not found' });
-
+app.patch('/api/inquiries/:id', asyncHandler(async (req, res) => {
+  const patch = {};
   if (req.body.status) {
-    db.inquiries[idx].status = req.body.status;
+    patch.status = req.body.status;
   }
-  writeDB(db);
-  res.json(db.inquiries[idx]);
-});
 
-app.delete('/api/inquiries/:id', (req, res) => {
-  const db = readDB();
-  db.inquiries = db.inquiries.filter((i) => i.id !== req.params.id);
-  writeDB(db);
+  const updated = Object.keys(patch).length > 0
+    ? await dbService.updateFieldsById('inquiries', req.params.id, patch)
+    : await dbService.findOne('inquiries', { id: req.params.id });
+
+  if (!updated) return res.status(404).json({ error: 'Inquiry not found' });
+  res.json(updated);
+}));
+
+app.delete('/api/inquiries/:id', asyncHandler(async (req, res) => {
+  await dbService.deleteById('inquiries', req.params.id);
   res.json({ success: true });
-});
+}));
 
 // Serve built React frontend in production if dist folder exists
 if (fs.existsSync(CLIENT_PUBLIC_DIR)) {
@@ -675,15 +653,36 @@ if (fs.existsSync(CLIENT_DIST_DIR)) {
   });
 }
 
-const server = app.listen(PORT, HOST, () => {
-  console.log(`Balaji Tour & Travels API server running on http://localhost:${PORT} (${process.env.NODE_ENV || 'development'})`);
+// Global API error handler
+app.use((err, req, res, next) => {
+  console.error('API Error:', err);
+  res.status(500).json({ error: err.message || 'Internal server error' });
 });
 
-server.on('error', (err) => {
-  if (err.code === 'EADDRINUSE') {
-    console.error(`\n⚠️ Port ${PORT} is already in use by another running server process.`);
-    console.error(`Aapka backend server pehle se hi active hai! Naya chalane ke liye pehle purana terminal band karein.\n`);
-  } else {
-    console.error('Server error:', err);
-  }
+// Initialize database and start server
+async function startServer() {
+  await dbService.init({
+    dbPath: DB_PATH,
+    mongoUri: MONGODB_URI,
+    mongoSrvUri: MONGODB_SRV_URI,
+    dbName: MONGODB_DB_NAME,
+  });
+
+  const server = app.listen(PORT, HOST, () => {
+    console.log(`Balaji Tour & Travels API server running on http://localhost:${PORT} (${process.env.NODE_ENV || 'development'})`);
+  });
+
+  server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE') {
+      console.error(`\n⚠️ Port ${PORT} is already in use by another running server process.`);
+      console.error(`Aapka backend server pehle se hi active hai! Naya chalane ke liye pehle purana terminal band karein.\n`);
+    } else {
+      console.error('Server error:', err);
+    }
+  });
+}
+
+startServer().catch((err) => {
+  console.error('Failed to start server:', err);
+  process.exit(1);
 });
