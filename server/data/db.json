@@ -1,0 +1,635 @@
+{
+  "packages": [
+    {
+      "id": "pkg-1",
+      "slug": "mehandipur-salasar-khatu-darshan",
+      "category": "pilgrimage",
+      "featured": true,
+      "badge": {
+        "en": "Most Popular",
+        "hi": "सबसे लोकप्रिय"
+      },
+      "title": {
+        "en": "Khatu Shyam, Salasar & Mehandipur Balaji Yatra",
+        "hi": "खाटू श्याम, सालासर और मेहंदीपुर बालाजी यात्रा"
+      },
+      "location": {
+        "en": "Rajasthan (3 Sacred Temples)",
+        "hi": "राजस्थान (3 पावन धाम)"
+      },
+      "duration": {
+        "en": "3 Days / 2 Nights",
+        "hi": "3 दिन / 2 रात"
+      },
+      "price": 5999,
+      "originalPrice": 7499,
+      "rating": 4.9,
+      "reviewsCount": 248,
+      "image": "/images/tour-pilgrimage.jpg",
+      "description": {
+        "en": "Experience a deeply peaceful spiritual circuit covering Mehandipur Balaji, Salasar Balaji, and Khatu Shyam Ji with comfortable AC transport, clean family hotels, and guided darshan assistance.",
+        "hi": "मेहंदीपुर बालाजी, सालासर बालाजी और खाटू श्याम जी के पावन दर्शन का संपूर्ण आध्यात्मिक पैकेज। एसी वाहन, स्वच्छ फैमिली होटल और सुगम दर्शन सहायता के साथ।"
+      },
+      "highlights": {
+        "en": [
+          "VIP Darshan assistance & local guide",
+          "AC Sedan / Innova / Tempo Traveller pickup",
+          "2 Nights 3-Star hygienic vegetarian hotel stay",
+          "Morning breakfast & evening Satvik dinner"
+        ],
+        "hi": [
+          "दर्शन सहायता और अनुभवी लोकल गाइड",
+          "एसी सेडान / इनोवा / टेम्पो ट्रैवलर पिकअप",
+          "2 रात 3-स्टार शुद्ध शाकाहारी फैमिली होटल",
+          "सुबह का नाश्ता और रात का सात्विक भोजन"
+        ]
+      },
+      "itinerary": [
+        {
+          "day": 1,
+          "title": {
+            "en": "Departure & Mehandipur Balaji Darshan",
+            "hi": "प्रस्थान और मेहंदीपुर बालाजी दर्शन"
+          },
+          "detail": {
+            "en": "Morning pickup from your doorstep. Visit Mehandipur Balaji Temple for Aarti & Darshan, then proceed towards Jaipur/Sikar for overnight stay.",
+            "hi": "सुबह आपके स्थान से पिकअप। मेहंदीपुर बालाजी मंदिर में आरती व दर्शन के बाद रात्रि विश्राम के लिए प्रस्थान।"
+          }
+        },
+        {
+          "day": 2,
+          "title": {
+            "en": "Khatu Shyam Ji & Salasar Balaji Dham",
+            "hi": "खाटू श्याम जी और सालासर बालाजी धाम"
+          },
+          "detail": {
+            "en": "Early morning Darshan at Khatu Shyam Ji Temple, visit Shyam Kund, followed by afternoon drive to Salasar Balaji Dham for evening Aarti.",
+            "hi": "सुबह खाटू श्याम जी के दर्शन व श्याम कुंड भ्रमण, दोपहर बाद सालासर बालाजी धाम पहुंचकर संध्या आरती में सम्मिलित।"
+          }
+        },
+        {
+          "day": 3,
+          "title": {
+            "en": "Morning Prayers & Return Journey",
+            "hi": "प्रातः दर्शन और वापसी यात्रा"
+          },
+          "detail": {
+            "en": "Enjoy peaceful morning darshan, prasad shopping, breakfast, and a comfortable drive back home with blessed memories.",
+            "hi": "सुबह शांत दर्शन, प्रसाद खरीदारी और नाश्ते के बाद सुखद यादों के साथ घर वापसी।"
+          }
+        }
+      ],
+      "inclusions": {
+        "en": [
+          "AC Vehicle with Fuel & Toll",
+          "Hotel Stay (Twin/Family Sharing)",
+          "Daily Breakfast & Dinner",
+          "Driver Allowance & Parking"
+        ],
+        "hi": [
+          "एसी वाहन (ईंधन और टोल सहित)",
+          "होटल स्टे (ट्विन/फैमिली शेयरिंग)",
+          "प्रतिदिन नाश्ता और डिनर",
+          "ड्राइवर भत्ता और पार्किंग"
+        ]
+      }
+    },
+    {
+      "id": "pkg-2",
+      "slug": "royal-rajasthan-heritage",
+      "category": "heritage",
+      "featured": true,
+      "badge": {
+        "en": "Bestseller",
+        "hi": "बेस्टसेलर"
+      },
+      "title": {
+        "en": "Royal Rajasthan: Jaipur, Jodhpur & Udaipur",
+        "hi": "शाही राजस्थान: जयपुर, जोधपुर और उदयपुर"
+      },
+      "location": {
+        "en": "Jaipur • Pushkar • Udaipur",
+        "hi": "जयपुर • पुष्कर • उदयपुर"
+      },
+      "duration": {
+        "en": "5 Days / 4 Nights",
+        "hi": "5 दिन / 4 रात"
+      },
+      "price": 12999,
+      "originalPrice": 15999,
+      "rating": 4.8,
+      "reviewsCount": 184,
+      "image": "/images/tour-rajasthan.jpg",
+      "description": {
+        "en": "Discover majestic forts, royal palaces, vibrant bazaars, and serene lakes across Rajasthan's Pink City and City of Lakes with curated heritage stays.",
+        "hi": "राजस्थान के भव्य किलों, शाही महलों, रंगीन बाजारों और शांत झीलों का अद्भुत अनुभव। गुलाबी नगरी जयपुर से झीलों की नगरी उदयपुर तक शानदार यात्रा।"
+      },
+      "highlights": {
+        "en": [
+          "Amber Fort, Hawa Mahal & City Palace tour",
+          "Sunset boat ride on Lake Pichola, Udaipur",
+          "Rajasthani Folk Dance & Chokhi Dhani experience",
+          "Dedicated AC SUV with experienced tour driver"
+        ],
+        "hi": [
+          "आमेर किला, हवा महल और सिटी पैलेस भ्रमण",
+          "उदयपुर की पिछोला झील में सनसेट बोट राइड",
+          "राजस्थानी लोक नृत्य और चौखी ढाणी अनुभव",
+          "अनुभवी ड्राइवर के साथ प्राइवेट एसी एसयूवी"
+        ]
+      },
+      "itinerary": [
+        {
+          "day": 1,
+          "title": {
+            "en": "Jaipur Arrival & Heritage Walk",
+            "hi": "जयपुर आगमन और सिटी टूर"
+          },
+          "detail": {
+            "en": "Explore Hawa Mahal, Jantar Mantar, City Palace and local Johari Bazaar.",
+            "hi": "हवा महल, जंतर मंतर, सिटी पैलेस और जौहरी बाजार का भ्रमण।"
+          }
+        },
+        {
+          "day": 2,
+          "title": {
+            "en": "Amber Fort, Nahargarh & Chokhi Dhani",
+            "hi": "आमेर किला, नाहरगढ़ और चौखी ढाणी"
+          },
+          "detail": {
+            "en": "Full day fort exploration followed by traditional Rajasthani dinner.",
+            "hi": "प्रमुख किलों का भ्रमण और शाम को पारंपरिक राजस्थानी रात्रिभोज।"
+          }
+        },
+        {
+          "day": 3,
+          "title": {
+            "en": "Ajmer Pushkar to Udaipur",
+            "hi": "अजमेर पुष्कर होते हुए उदयपुर"
+          },
+          "detail": {
+            "en": "Visit Brahma Temple in Pushkar en route to scenic Udaipur.",
+            "hi": "पुष्कर में ब्रह्मा मंदिर दर्शन करते हुए उदयपुर प्रस्थान।"
+          }
+        },
+        {
+          "day": 4,
+          "title": {
+            "en": "Udaipur Lakes & Palaces",
+            "hi": "उदयपुर झीलें और महल"
+          },
+          "detail": {
+            "en": "City Palace Udaipur, Saheliyon Ki Bari, Fateh Sagar & Lake Pichola cruise.",
+            "hi": "सिटी पैलेस, सहेलियों की बाड़ी, फतेह सागर और पिछोला झील नौका विहार।"
+          }
+        },
+        {
+          "day": 5,
+          "title": {
+            "en": "Departure with Royal Memories",
+            "hi": "सुखद यादों के साथ प्रस्थान"
+          },
+          "detail": {
+            "en": "Leisure breakfast, souvenir shopping and drop-off.",
+            "hi": "नाश्ता, शॉपिंग और सुरक्षित वापसी ड्रॉप।"
+          }
+        }
+      ],
+      "inclusions": {
+        "en": [
+          "4 Nights Heritage Hotel",
+          "Daily Breakfast",
+          "Private AC Car Sightseeing",
+          "All Tolls, Taxes & Parking"
+        ],
+        "hi": [
+          "4 रात हेरिटेज होटल स्टे",
+          "प्रतिदिन नाश्ता",
+          "प्राइवेट एसी कार साइटसीइंग",
+          "सभी टोल, टैक्स और पार्किंग"
+        ]
+      }
+    },
+    {
+      "id": "pkg-3",
+      "slug": "char-dham-uttarakhand-yatra",
+      "category": "pilgrimage",
+      "featured": true,
+      "badge": {
+        "en": "Sacred Yatra",
+        "hi": "पावन यात्रा"
+      },
+      "title": {
+        "en": "Kedarnath & Badrinath Do Dham Yatra",
+        "hi": "केदारनाथ और बद्रीनाथ दो धाम यात्रा"
+      },
+      "location": {
+        "en": "Haridwar • Kedarnath • Badrinath",
+        "hi": "हरिद्वार • केदारनाथ • बद्रीनाथ"
+      },
+      "duration": {
+        "en": "6 Days / 5 Nights",
+        "hi": "6 दिन / 5 रात"
+      },
+      "price": 16499,
+      "originalPrice": 19999,
+      "rating": 4.9,
+      "reviewsCount": 312,
+      "image": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=80",
+      "description": {
+        "en": "Embark on a divine Himalayan pilgrimage to Shri Kedarnath and Shri Badrinath Dham with experienced mountain drivers, yatra registration support, and cozy hillside stays.",
+        "hi": "श्री केदारनाथ और श्री बद्रीनाथ धाम की दिव्य हिमालयी यात्रा। अनुभवी पहाड़ी ड्राइवर, यात्रा रजिस्ट्रेशन सहायता और आरामदायक होटल स्टे के साथ।"
+      },
+      "highlights": {
+        "en": [
+          "Har Ki Pauri Ganga Aarti in Haridwar",
+          "Complete Yatra Registration & Helicopter assistance",
+          "Experienced mountain-certified Tempo/Innova drivers",
+          "Warm pure veg meals throughout the Yatra"
+        ],
+        "hi": [
+          "हरिद्वार हर की पौड़ी गंगा आरती",
+          "संपूर्ण यात्रा रजिस्ट्रेशन व हेलीकॉप्टर सहायता",
+          "अनुभवी पहाड़ी ड्राइवर व सुरक्षित वाहन",
+          "पूरी यात्रा में गर्म शुद्ध शाकाहारी भोजन"
+        ]
+      },
+      "itinerary": [
+        {
+          "day": 1,
+          "title": {
+            "en": "Haridwar to Guptkashi",
+            "hi": "हरिद्वार से गुप्तकाशी"
+          },
+          "detail": {
+            "en": "Scenic drive via Devprayag and Rudraprayag along the Alaknanda river.",
+            "hi": "देवप्रयाग और रुद्रप्रयाग संगम दर्शन करते हुए गुप्तकाशी पहुंचना।"
+          }
+        },
+        {
+          "day": 2,
+          "title": {
+            "en": "Shri Kedarnath Dham Darshan",
+            "hi": "श्री केदारनाथ धाम दर्शन"
+          },
+          "detail": {
+            "en": "Trek or Helicopter to Kedarnath Ji, attend evening Aarti amidst snow peaks.",
+            "hi": "गौरीकुंड से केदारनाथ यात्रा, संध्या आरती व दर्शन।"
+          }
+        },
+        {
+          "day": 3,
+          "title": {
+            "en": "Return to Guptkashi & Rest",
+            "hi": "गुप्तकाशी वापसी व विश्राम"
+          },
+          "detail": {
+            "en": "Morning darshan and descend back to comfortable hotel stay.",
+            "hi": "प्रातः दर्शन के बाद होटल वापसी व विश्राम।"
+          }
+        },
+        {
+          "day": 4,
+          "title": {
+            "en": "Drive to Shri Badrinath Dham",
+            "hi": "श्री बद्रीनाथ धाम प्रस्थान"
+          },
+          "detail": {
+            "en": "Drive via Joshimath, holy dip in Tapt Kund and Badrinath Darshan.",
+            "hi": "जोशीमठ होते हुए बद्रीनाथ पहुंचें, तप्त कुंड स्नान और दर्शन।"
+          }
+        },
+        {
+          "day": 5,
+          "title": {
+            "en": "Mana Village & Rishikesh",
+            "hi": "माणा गांव और ऋषिकेश"
+          },
+          "detail": {
+            "en": "Visit India's first village Mana, then drive down to Rishikesh.",
+            "hi": "माणा गांव दर्शन के बाद ऋषिकेश प्रस्थान।"
+          }
+        },
+        {
+          "day": 6,
+          "title": {
+            "en": "Rishikesh Sightseeing & Drop",
+            "hi": "ऋषिकेश भ्रमण व वापसी"
+          },
+          "detail": {
+            "en": "Ram Jhula, Laxman Jhula visit and departure drop.",
+            "hi": "राम झूला, लक्ष्मण झूला दर्शन के बाद सुरक्षित वापसी।"
+          }
+        }
+      ],
+      "inclusions": {
+        "en": [
+          "Mountain-ready AC/Non-AC Vehicle",
+          "5 Nights Hotel/Camp Stay",
+          "Breakfast & Dinner (Pure Veg)",
+          "Yatra E-Pass Assistance"
+        ],
+        "hi": [
+          "पहाड़ी यात्रा हेतु सुरक्षित वाहन",
+          "5 रात होटल/कैंप स्टे",
+          "नाश्ता व डिनर (शुद्ध शाकाहारी)",
+          "यात्रा ई-पास सहायता"
+        ]
+      }
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "veh-1",
+      "type": "sedan",
+      "name": {
+        "en": "Maruti Swift Dzire AC Sedan",
+        "hi": "मारुति स्विफ्ट डिजायर एसी सेडान"
+      },
+      "seats": 4,
+      "luggage": 3,
+      "ratePerKm": 11,
+      "driverAllowance": 250,
+      "minKmPerDay": 250,
+      "availableCount": 5,
+      "totalFleet": 6,
+      "status": "available",
+      "vehicleNumber": "RJ-32-TA-4125",
+      "driverName": "Ram Singh Gurjar",
+      "driverPhone": "+91 8824853820",
+      "driverStatus": "online",
+      "rating": 4.9,
+      "tripsCount": 324,
+      "ac": true,
+      "image": "/images/fleet-swift.jpg",
+      "features": {
+        "en": [
+          "Clean AC Cabin",
+          "Experienced Driver",
+          "Family Sedan"
+        ],
+        "hi": [
+          "स्वच्छ एसी केबिन",
+          "अनुभवी ड्राइवर",
+          "फैमिली सेडान"
+        ]
+      }
+    },
+    {
+      "id": "veh-2",
+      "type": "suv",
+      "name": {
+        "en": "Toyota Innova Crysta",
+        "hi": "टोयोटा इनोवा क्रिस्टा"
+      },
+      "seats": 7,
+      "luggage": 5,
+      "ratePerKm": 18,
+      "driverAllowance": 400,
+      "minKmPerDay": 250,
+      "availableCount": 4,
+      "totalFleet": 5,
+      "status": "available",
+      "vehicleNumber": "RJ-14-PA-8820",
+      "driverName": "Vikram Saini",
+      "driverPhone": "+91 8824853820",
+      "driverStatus": "online",
+      "rating": 4.9,
+      "tripsCount": 287,
+      "ac": true,
+      "image": "/images/fleet-innova.jpg",
+      "features": {
+        "en": [
+          "Climate Control",
+          "Highway Comfort",
+          "Charging Ports"
+        ],
+        "hi": [
+          "क्लाइमेट कंट्रोल",
+          "हाईवे कम्फर्ट",
+          "चार्जिंग पोर्ट्स"
+        ]
+      }
+    },
+    {
+      "id": "veh-3",
+      "type": "traveller",
+      "name": {
+        "en": "Force Trax Cruiser AC (10-13 Seater)",
+        "hi": "फोर्स ट्रैक्स क्रूजर एसी (10-13 सीटर)"
+      },
+      "seats": 13,
+      "luggage": 10,
+      "ratePerKm": 20,
+      "driverAllowance": 400,
+      "minKmPerDay": 250,
+      "availableCount": 3,
+      "totalFleet": 4,
+      "status": "available",
+      "vehicleNumber": "RJ-32-UA-1102",
+      "driverName": "Rajendra Sharma",
+      "driverPhone": "+91 8824853820",
+      "driverStatus": "online",
+      "rating": 4.8,
+      "tripsCount": 196,
+      "ac": true,
+      "image": "/images/fleet-force.jpg",
+      "features": {
+        "en": [
+          "High Ground Clearance",
+          "Spacious 13 Seater",
+          "Family & Tour Ready"
+        ],
+        "hi": [
+          "हाई ग्राउंड क्लीयरेंस",
+          "विशाल 13 सीटर",
+          "फैमिली व ग्रुप यात्रा"
+        ]
+      }
+    },
+    {
+      "id": "veh-4",
+      "type": "bus",
+      "name": {
+        "en": "35 / 45 Seater Luxury AC Coach Bus",
+        "hi": "35 / 45 सीटर लग्जरी एसी कोच बस"
+      },
+      "seats": 45,
+      "luggage": 40,
+      "ratePerKm": 52,
+      "driverAllowance": 800,
+      "minKmPerDay": 250,
+      "availableCount": 2,
+      "totalFleet": 2,
+      "status": "available",
+      "vehicleNumber": "RJ-14-PB-9901",
+      "driverName": "Mukesh Yadav",
+      "driverPhone": "+91 8824853820",
+      "driverStatus": "online",
+      "rating": 4.8,
+      "tripsCount": 156,
+      "ac": true,
+      "image": "/images/fleet-bus.jpg",
+      "features": {
+        "en": [
+          "Air Suspension",
+          "Mic & PA System",
+          "Group & Wedding Ready",
+          "Large Luggage Bay"
+        ],
+        "hi": [
+          "एयर सस्पेंशन",
+          "माइक व पीए सिस्टम",
+          "ग्रुप व वेडिंग स्पेशल",
+          "बड़ा लगेज स्पेस"
+        ]
+      }
+    }
+  ],
+  "bookings": [
+    {
+      "id": "BT-2026-2832",
+      "bookingType": "vehicle",
+      "itemId": "veh-3",
+      "itemName": "Force Trax Cruiser AC (10-13 Seater)",
+      "customerName": "gajanand",
+      "phone": "9116514171",
+      "email": "",
+      "travelDate": "2026-11-28",
+      "travelers": 4,
+      "pickupCity": "Kotputli, Rajasthan",
+      "dropCity": "Khatu Shyam Ji, Sikar, Rajasthan",
+      "distanceKm": 114,
+      "tripType": "oneway",
+      "ratePerKm": 20,
+      "estimatedAmount": 3400,
+      "notes": "",
+      "status": "confirmed",
+      "createdAt": "2026-11-26T05:59:41.132Z"
+    },
+    {
+      "id": "BT-2026-4668",
+      "bookingType": "vehicle",
+      "itemId": "veh-2",
+      "itemName": "Toyota Innova Crysta",
+      "customerName": "Manish Singh Kushwah",
+      "phone": "8005702822",
+      "email": "",
+      "travelDate": "2026-11-27",
+      "travelers": 1,
+      "pickupCity": "Jaipur, Rajasthan",
+      "dropCity": "Varanasi (Kashi), Uttar Pradesh",
+      "distanceKm": 834,
+      "tripType": "roundtrip",
+      "ratePerKm": 18,
+      "estimatedAmount": 30424,
+      "notes": "a",
+      "status": "pending",
+      "createdAt": "2026-11-25T06:25:54.900Z"
+    },
+    {
+      "id": "BT-2026-7754",
+      "bookingType": "vehicle",
+      "itemId": "veh-4",
+      "itemName": "35 / 45 Seater Luxury AC Coach Bus",
+      "customerName": "Manish Singh Kushwah",
+      "phone": "8989898989",
+      "email": "",
+      "travelDate": "2026-11-27",
+      "travelers": 23,
+      "pickupCity": "Jaipur, Rajasthan",
+      "dropCity": "Jammu (Vaishno Devi Katra), J&K",
+      "distanceKm": 781,
+      "tripType": "roundtrip",
+      "ratePerKm": 52,
+      "estimatedAmount": 82024,
+      "notes": "asdfghj",
+      "status": "pending",
+      "createdAt": "2026-11-25T06:24:51.111Z"
+    },
+    {
+      "id": "BT-2026-2138",
+      "bookingType": "vehicle",
+      "itemId": "veh-4",
+      "itemName": "35 / 45 Seater Luxury AC Coach Bus",
+      "customerName": "Vijendra Saini",
+      "phone": "8824853820",
+      "email": "",
+      "travelDate": "2026-11-27",
+      "travelers": 20,
+      "pickupCity": "Kotputli",
+      "dropCity": "Jaipur",
+      "distanceKm": 105,
+      "tripType": "roundtrip",
+      "ratePerKm": 12,
+      "estimatedAmount": 3300,
+      "notes": "",
+      "status": "pending",
+      "createdAt": "2026-11-25T06:06:39.082Z"
+    },
+    {
+      "id": "BT-2026-7786",
+      "bookingType": "vehicle",
+      "itemId": "veh-3",
+      "itemName": "Force Trax Cruiser AC (10-13 Seater)",
+      "customerName": "Vijendra Saini",
+      "phone": "8824853820",
+      "email": "vijenderkatariya3024@gmail.com",
+      "travelDate": "2026-11-26",
+      "travelers": 4,
+      "pickupCity": "Jaipur",
+      "estimatedAmount": 4850,
+      "notes": "Force car booking",
+      "status": "pending",
+      "createdAt": "2026-11-23T09:10:39.582Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev-1795587776597",
+      "name": "Mukesh Sharma",
+      "city": "Jaipur",
+      "rating": 5,
+      "packageName": "Khatu Shyam Ji Darshan",
+      "comment": "Gaadi bilkul time par aayi aur darshan bahut ache se karwaye.",
+      "createdAt": "2026-11-25T06:22:56.597Z"
+    },
+    {
+      "id": "rev-1795587744830",
+      "name": "Manish Singh Kushwah",
+      "city": "Kotputli",
+      "rating": 5,
+      "packageName": "Kotputli to Delhi Airport Cab",
+      "comment": "Subah 4 baje time par gadi aa gayi thi, safe aur aaramdayak drive rahi.",
+      "createdAt": "2026-11-25T06:22:24.830Z"
+    },
+    {
+      "id": "rev-1795427432447",
+      "name": "Vijendra Saini",
+      "city": "Kotputli",
+      "rating": 5,
+      "packageName": "Salasar Balaji & Khatu Shyam Ji",
+      "comment": "Force Cruiser se puri family ke sath yatra ki, bhaiya ki service bahut shandar hai!",
+      "createdAt": "2026-11-23T09:50:32.447Z"
+    },
+    {
+      "id": "rev-1",
+      "name": "Amit Kumar Verma",
+      "city": "Delhi",
+      "rating": 5,
+      "packageName": "Royal Rajasthan (Jaipur & Udaipur)",
+      "comment": "Humari puri family ke sath Balaji Tour ne bahut hi shandar yatra karwayi. Gaadi bilkul nayi aur saaf thi, driver ji ka vyavahar bahut vinamra tha!",
+      "createdAt": "2026-11-10T10:00:00.000Z"
+    },
+    {
+      "id": "rev-2",
+      "name": "Sunita Maheshwari",
+      "city": "Indore",
+      "rating": 5,
+      "packageName": "Royal Rajasthan: Jaipur, Jodhpur & Udaipur",
+      "comment": "Transparent pricing with zero hidden charges! Every hotel and sightseeing spot was arranged smoothly. Highly recommended for family tours.",
+      "createdAt": "2026-11-12T15:30:00.000Z"
+    }
+  ],
+  "inquiries": []
+}
