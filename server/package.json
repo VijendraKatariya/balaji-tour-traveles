@@ -1,15 +1,15 @@
 {
   "name": "balaji-tour-server",
   "version": "1.0.0",
+  "license": "MIT",
   "description": "Express Backend API for Balaji Tour & Travels",
   "type": "module",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "dev": "node --watch index.js"
+    "build": "node -e \"console.log('Balaji Tour API build complete')\""
   },
   "dependencies": {
-    "balaji-tour-fullstack": "file:..",
     "cors": "^2.8.5",
     "dotenv": "^18.0.10",
     "express": "^4.21.2",

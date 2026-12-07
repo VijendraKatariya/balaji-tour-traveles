@@ -1,6 +1,7 @@
 {
   "name": "balaji-tour-fullstack",
   "version": "1.0.0",
+  "license": "MIT",
   "description": "Balaji Tour & Travels - Full-Stack Website (Customer Client + Admin Panel + Express Backend)",
   "type": "module",
   "scripts": {
@@ -11,6 +12,7 @@
     "build:client": "npm run build --prefix client",
     "build:admin": "npm run build --prefix admin",
     "build": "npm run build:client && npm run build:admin",
+    "render-build": "npm run install:all && npm run build:client && npm run build:admin",
     "install:all": "npm install --prefix server && npm install --prefix client && npm install --prefix admin",
     "start": "npm start --prefix server"
   }
