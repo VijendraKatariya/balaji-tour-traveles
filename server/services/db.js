@@ -38,6 +38,7 @@ class DatabaseService {
         const client = new MongoClient(uri, {
           serverSelectionTimeoutMS: 6000,
           connectTimeoutMS: 6000,
+          tls: true,
         });
         await client.connect();
         await client.db(dbName).command({ ping: 1 });
@@ -51,11 +52,16 @@ class DatabaseService {
         return this.mode;
       } catch (err) {
         this.lastError = err.message;
-        console.warn(`⚠️  MongoDB connection attempt failed: ${err.message}`);
+        const isSslAlert80 = err.message && (err.message.includes('alert number 80') || err.message.includes('tlsv1 alert'));
+        if (isSslAlert80) {
+          console.log('ℹ️  MongoDB Atlas TLS blocked: Please allow 0.0.0.0/0 in Atlas -> Security -> Network Access.');
+        } else {
+          console.log(`ℹ️  MongoDB connection attempt failed: ${err.message}`);
+        }
       }
     }
 
-    console.warn(`⚠️  Falling back to local JSON database (${dbPath}) until MongoDB Atlas is reachable.`);
+    console.log(`ℹ️  Using local JSON database (${dbPath}) until MongoDB Atlas Network Access is enabled.`);
     this.mode = 'json-fallback';
     return this.mode;
   }

@@ -1,4 +1,5 @@
 const STORAGE_KEY = 'balaji_api_url';
+const DEFAULT_PROD_API_URL = 'https://balaji-tour-traveles-1.onrender.com';
 
 function normalizeBaseUrl(raw) {
   const clean = (raw || '').trim();
@@ -17,7 +18,17 @@ export function getConfiguredApiUrl() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved && saved.trim()) return saved.trim();
   }
-  return import.meta.env.VITE_API_URL?.trim() || '';
+  if (import.meta.env.VITE_API_URL?.trim()) {
+    return import.meta.env.VITE_API_URL.trim();
+  }
+  if (
+    typeof window !== 'undefined' &&
+    window.location.hostname !== 'localhost' &&
+    window.location.hostname !== '127.0.0.1'
+  ) {
+    return DEFAULT_PROD_API_URL;
+  }
+  return '';
 }
 
 export function setConfiguredApiUrl(url) {
@@ -42,36 +53,36 @@ export function resolveImageUrl(src) {
 }
 
 async function request(endpoint, options = {}) {
-    const base = normalizeBaseUrl(getConfiguredApiUrl());
-    const url = `${base}${endpoint}`;
+  const base = normalizeBaseUrl(getConfiguredApiUrl());
+  const url = `${base}${endpoint}`;
 
-    let res;
-    try {
-      res = await fetch(url, {
-        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
-        ...options,
-      });
-    } catch(err) {
-      throw new Error(
-        `Backend server (${base}) se connect nahi ho pa raha. Check karein ki backend live hai ya Render URL sahi hai.`
-      );
-    }
+  let res;
+  try {
+    res = await fetch(url, {
+      headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+      ...options,
+    });
+  } catch (err) {
+    throw new Error(
+      `Backend server (${base}) se connect nahi ho pa raha. Check karein ki backend live hai ya Render URL sahi hai.`
+    );
+  }
 
   const contentType = (res.headers.get('content-type') || '').toLowerCase();
-    if(!contentType.includes('application/json')) {
-      throw new Error(
-        `API endpoint (${url}) ne JSON ke bajay HTML bheja. Netlify par apna Render Backend URL (VITE_API_URL) set karein ya upar Backend URL paste karein.`
-      );
-}
+  if (!contentType.includes('application/json')) {
+    throw new Error(
+      `API endpoint (${url}) ne JSON ke bajay HTML bheja. Netlify par apna Render Backend URL (VITE_API_URL) set karein ya upar Backend URL paste karein.`
+    );
+  }
 
-const data = await res.json().catch(() => {
-  throw new Error('Backend server se invalid JSON response mila.');
-});
+  const data = await res.json().catch(() => {
+    throw new Error('Backend server se invalid JSON response mila.');
+  });
 
-if (!res.ok) {
-  throw new Error(data?.error || `Server error (${res.status})`);
-}
-return data;
+  if (!res.ok) {
+    throw new Error(data?.error || `Server error (${res.status})`);
+  }
+  return data;
 }
 
 export const api = {
