@@ -651,6 +651,22 @@ if (fs.existsSync(CLIENT_DIST_DIR)) {
             res.sendFile(path.join(CLIENT_DIST_DIR, 'index.html'));
         }
     });
+} else {
+    app.get('/', (req, res) => {
+        res.json({
+            status: 'ok',
+            service: 'Balaji Tour & Travels Backend API',
+            database: dbService.getStatus(),
+            endpoints: [
+                '/api/health',
+                '/api/packages',
+                '/api/vehicles',
+                '/api/bookings',
+                '/api/reviews',
+                '/api/stats',
+            ],
+        });
+    });
 }
 
     // Global API error handler
