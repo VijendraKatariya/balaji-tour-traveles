@@ -31,6 +31,7 @@ export default function FleetSection({ vehicles, onBookVehicle }) {
   const [isPaused, setIsPaused] = useState(false);
   const [detailsVehicle, setDetailsVehicle] = useState(null);
   const timerRef = useRef(null);
+  const touchStartX = useRef(null);
 
   // Fare Calculator State
   const [calcForm, setCalcForm] = useState({
@@ -155,6 +156,19 @@ export default function FleetSection({ vehicles, onBookVehicle }) {
           className="fleet-slider-container"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={(e) => {
+            touchStartX.current = e.touches[0].clientX;
+            setIsPaused(true);
+          }}
+          onTouchEnd={(e) => {
+            if (touchStartX.current !== null && count > 1) {
+              const delta = e.changedTouches[0].clientX - touchStartX.current;
+              if (delta > 45) prevSlide();
+              else if (delta < -45) nextSlide();
+            }
+            touchStartX.current = null;
+            setIsPaused(false);
+          }}
         >
           {/* Prev Slide Button */}
           {count > 1 && (
@@ -343,12 +357,15 @@ export default function FleetSection({ vehicles, onBookVehicle }) {
                 className={`slider-dot-btn ${i === slideIndex ? 'active' : ''}`}
                 onClick={() => setSlideIndex(i)}
                 title={pick(v.name)}
+                aria-label={pick(v.name)}
               >
                 <span className="dot-pill">
                   <span className="dot-circle" />
-                  <span className="dot-car-name">
-                    {pick(v.name).replace('Maruti ', '').replace('Toyota ', '').replace('Force ', '')}
-                  </span>
+                  {i === slideIndex && (
+                    <span className="dot-car-name">
+                      {pick(v.name).replace('Maruti ', '').replace('Toyota ', '').replace('Force ', '')}
+                    </span>
+                  )}
                 </span>
               </button>
             ))}
