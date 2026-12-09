@@ -1434,16 +1434,16 @@ export default function App() {
                             style={{
                               background:
                                 b.status === 'confirmed'
-                                    ? 'rgba(16, 185, 129, 0.15)'
-                                    : b.status === 'completed'
-                                      ? 'rgba(59, 130, 246, 0.15)'
-                                      : 'rgba(245, 158, 11, 0.15)',
+                                  ? 'rgba(16, 185, 129, 0.15)'
+                                  : b.status === 'completed'
+                                    ? 'rgba(59, 130, 246, 0.15)'
+                                    : 'rgba(245, 158, 11, 0.15)',
                               color:
                                 b.status === 'confirmed'
-                                    ? '#10b981'
-                                    : b.status === 'completed'
-                                      ? '#60a5fa'
-                                      : '#f59e0b',
+                                  ? '#10b981'
+                                  : b.status === 'completed'
+                                    ? '#60a5fa'
+                                    : '#f59e0b',
                               padding: '3px 8px',
                               borderRadius: 12,
                               fontSize: '0.74rem',

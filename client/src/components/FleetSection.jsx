@@ -233,155 +233,155 @@ export default function FleetSection({ vehicles, onBookVehicle }) {
                       </span>
                     </div>
 
-                      {/* Inline Specs (Seats, Luggage Bags, AC Cabin, Petrol) */}
-                      <div className="card-specs-row">
-                        <span className="spec-badge">
-                          <Users size={14} color="#93c5fd" />
-                          <span>{currentVehicle.seats} Seats</span>
+                    {/* Inline Specs (Seats, Luggage Bags, AC Cabin, Petrol) */}
+                    <div className="card-specs-row">
+                      <span className="spec-badge">
+                        <Users size={14} color="#93c5fd" />
+                        <span>{currentVehicle.seats} Seats</span>
+                      </span>
+
+                      <span className="spec-badge">
+                        <Briefcase size={14} color="#93c5fd" />
+                        <span>{currentVehicle.luggage || 3} Bags</span>
+                      </span>
+
+                      <span className="spec-badge">
+                        <Settings size={14} color="#93c5fd" />
+                        <span>{currentVehicle.ac ? 'Clean AC' : 'Manual'}</span>
+                      </span>
+
+                      <span className="spec-badge">
+                        <Fuel size={14} color="#93c5fd" />
+                        <span>Petrol</span>
+                      </span>
+                    </div>
+
+                    {/* Driver & Feature Chips Row (From User's Dzire Card Reference) */}
+                    <div className="card-chips-row">
+                      {currentVehicle.driverName && (
+                        <span className="driver-verified-chip">
+                          <CheckCircle2 size={13} color="#10b981" />
+                          <span>{currentVehicle.driverName} (★ {currentVehicle.rating || 4.9})</span>
                         </span>
+                      )}
+                      <span className="feature-chip">Clean AC Cabin</span>
+                      <span className="feature-chip">Experienced Driver</span>
+                      <span className="feature-chip">Family Sedan</span>
+                    </div>
+                  </div>
 
-                        <span className="spec-badge">
-                          <Briefcase size={14} color="#93c5fd" />
-                          <span>{currentVehicle.luggage || 3} Bags</span>
-                        </span>
-
-                        <span className="spec-badge">
-                          <Settings size={14} color="#93c5fd" />
-                          <span>{currentVehicle.ac ? 'Clean AC' : 'Manual'}</span>
-                        </span>
-
-                        <span className="spec-badge">
-                          <Fuel size={14} color="#93c5fd" />
-                          <span>Petrol</span>
-                        </span>
+                  {/* Right Column in Glass Monitor: Price & Book Vehicle Button */}
+                  <div className="glass-cta-col">
+                    <div className="price-box">
+                      <div className="price-main">
+                        <span className="currency">₹</span>
+                        <strong className="amount">{currentVehicle.ratePerKm}</strong>
+                        <span className="per">/km</span>
                       </div>
-
-                        {/* Driver & Feature Chips Row (From User's Dzire Card Reference) */}
-                        <div className="card-chips-row">
-                          {currentVehicle.driverName && (
-                            <span className="driver-verified-chip">
-                              <CheckCircle2 size={13} color="#10b981" />
-                              <span>{currentVehicle.driverName} (★ {currentVehicle.rating || 4.9})</span>
-                            </span>
-                          )}
-                          <span className="feature-chip">Clean AC Cabin</span>
-                          <span className="feature-chip">Experienced Driver</span>
-                          <span className="feature-chip">Family Sedan</span>
-                        </div>
+                      <div className="price-sub">
+                        + ₹{currentVehicle.driverAllowance}/day Driver Allowance
                       </div>
+                    </div>
 
-                    {/* Right Column in Glass Monitor: Price & Book Vehicle Button */}
-                    <div className="glass-cta-col">
-                      <div className="price-box">
-                        <div className="price-main">
-                          <span className="currency">₹</span>
-                          <strong className="amount">{currentVehicle.ratePerKm}</strong>
-                          <span className="per">/km</span>
-                        </div>
-                        <div className="price-sub">
-                          + ₹{currentVehicle.driverAllowance}/day Driver Allowance
-                        </div>
-                      </div>
+                    <div className="action-row">
+                      <button
+                        type="button"
+                        className="btn-book-now-white"
+                        onClick={() =>
+                          onBookVehicle({
+                            bookingType: 'vehicle',
+                            itemId: currentVehicle.id,
+                            itemName: pick(currentVehicle.name),
+                            vehicle: currentVehicle,
+                            ratePerKm: currentVehicle.ratePerKm,
+                            driverAllowance: currentVehicle.driverAllowance,
+                            minKmPerDay: currentVehicle.minKmPerDay,
+                          })
+                        }
+                      >
+                        <span>Book Vehicle</span>
+                        <ArrowRight size={16} />
+                      </button>
 
-                        <div className="action-row">
-                          <button
-                            type="button"
-                            className="btn-book-now-white"
-                            onClick={() =>
-                              onBookVehicle({
-                                bookingType: 'vehicle',
-                                itemId: currentVehicle.id,
-                                itemName: pick(currentVehicle.name),
-                                vehicle: currentVehicle,
-                                ratePerKm: currentVehicle.ratePerKm,
-                                driverAllowance: currentVehicle.driverAllowance,
-                                minKmPerDay: currentVehicle.minKmPerDay,
-                              })
-                            }
-                          >
-                            <span>Book Vehicle</span>
-                            <ArrowRight size={16} />
-                          </button>
-
-                          <a
-                            href={`https://wa.me/918824853820?text=${encodeURIComponent(`Namaste Balaji Tour! I want to book ${pick(currentVehicle.name)} (₹${currentVehicle.ratePerKm}/km). Please share quotation.`)}`}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="btn-slider-wa"
-                            title="Instant WhatsApp Booking"
-                            aria-label="WhatsApp Booking"
-                          >
-                            <MessageCircle size={18} />
-                          </a>
-                        </div>
-                      </div>
-                      </div>
-                    </article>
+                      <a
+                        href={`https://wa.me/918824853820?text=${encodeURIComponent(`Namaste Balaji Tour! I want to book ${pick(currentVehicle.name)} (₹${currentVehicle.ratePerKm}/km). Please share quotation.`)}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn-slider-wa"
+                        title="Instant WhatsApp Booking"
+                        aria-label="WhatsApp Booking"
+                      >
+                        <MessageCircle size={18} />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </article>
             )}
-        </div>
-
-        {/* Next Slide Button */}
-        {count > 1 && (
-          <button
-            type="button"
-            className="slider-nav-btn next"
-            onClick={nextSlide}
-            aria-label="Next Vehicle"
-          >
-            <ChevronRight size={24} />
-          </button>
-        )}
-      </div>
-
-      {/* Bottom Car Selector Tabs / Slider Indicators */}
-      {count > 1 && (
-        <div className="slider-dots-row">
-          {filteredVehicles.map((v, i) => (
-            <button
-              key={v.id}
-              type="button"
-              className={`slider-dot-btn ${i === slideIndex ? 'active' : ''}`}
-              onClick={() => setSlideIndex(i)}
-              title={pick(v.name)}
-            >
-              <span className="dot-pill">
-                <span className="dot-circle" />
-                <span className="dot-car-name">
-                  {pick(v.name).replace('Maruti ', '').replace('Toyota ', '').replace('Force ', '')}
-                </span>
-              </span>
-            </button>
-          ))}
-        </div>
-      )}
-
-      {/* Live Dynamic Fare Calculator */}
-      <div id="calculator" className="calculator-box">
-        <div>
-          <div className="eyebrow" style={{ background: 'rgba(245,158,11,0.18)', color: '#fbbf24' }}>
-            <Calculator size={14} />
-            <span>{t.fleet.calcEyebrow}</span>
           </div>
-          <h3 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', marginBottom: 8 }}>
-            {t.fleet.calcTitle}
-          </h3>
-          <p style={{ color: '#cbd5e1', fontSize: '0.95rem' }}>{t.fleet.calcSubtitle}</p>
 
-          <div className="calc-form-grid">
-            <div className="field-group">
-              <label>{t.fleet.selectVehicle}</label>
-              <select
-                className="input-control"
-                value={calcForm.vehicleId}
-                onChange={(e) => setCalcForm((p) => ({ ...p, vehicleId: e.target.value }))}
+          {/* Next Slide Button */}
+          {count > 1 && (
+            <button
+              type="button"
+              className="slider-nav-btn next"
+              onClick={nextSlide}
+              aria-label="Next Vehicle"
+            >
+              <ChevronRight size={24} />
+            </button>
+          )}
+        </div>
+
+        {/* Bottom Car Selector Tabs / Slider Indicators */}
+        {count > 1 && (
+          <div className="slider-dots-row">
+            {filteredVehicles.map((v, i) => (
+              <button
+                key={v.id}
+                type="button"
+                className={`slider-dot-btn ${i === slideIndex ? 'active' : ''}`}
+                onClick={() => setSlideIndex(i)}
+                title={pick(v.name)}
               >
-                {vehicles.map((v) => (
-                  <option key={v.id} value={v.id}>
-                    {pick(v.name)} (₹{v.ratePerKm}/km)
-                  </option>
-                ))}
-              </select>
+                <span className="dot-pill">
+                  <span className="dot-circle" />
+                  <span className="dot-car-name">
+                    {pick(v.name).replace('Maruti ', '').replace('Toyota ', '').replace('Force ', '')}
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Live Dynamic Fare Calculator */}
+        <div id="calculator" className="calculator-box">
+          <div>
+            <div className="eyebrow" style={{ background: 'rgba(245,158,11,0.18)', color: '#fbbf24' }}>
+              <Calculator size={14} />
+              <span>{t.fleet.calcEyebrow}</span>
             </div>
+            <h3 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', marginBottom: 8 }}>
+              {t.fleet.calcTitle}
+            </h3>
+            <p style={{ color: '#cbd5e1', fontSize: '0.95rem' }}>{t.fleet.calcSubtitle}</p>
+
+            <div className="calc-form-grid">
+              <div className="field-group">
+                <label>{t.fleet.selectVehicle}</label>
+                <select
+                  className="input-control"
+                  value={calcForm.vehicleId}
+                  onChange={(e) => setCalcForm((p) => ({ ...p, vehicleId: e.target.value }))}
+                >
+                  {vehicles.map((v) => (
+                    <option key={v.id} value={v.id}>
+                      {pick(v.name)} (₹{v.ratePerKm}/km)
+                    </option>
+                  ))}
+                </select>
+              </div>
 
               <div className="field-group">
                 <label>{t.fleet.tripType}</label>
@@ -452,42 +452,42 @@ export default function FleetSection({ vehicles, onBookVehicle }) {
               </div>
 
               <div className="calc-total">
-              <span>{t.fleet.estimatedTotal}</span>
-              <strong>₹{estimate ? estimate.totalEstimate.toLocaleString('en-IN') : '0'}</strong>
+                <span>{t.fleet.estimatedTotal}</span>
+                <strong>₹{estimate ? estimate.totalEstimate.toLocaleString('en-IN') : '0'}</strong>
+              </div>
+              <p style={{ fontSize: '0.78rem', color: '#94a3b8', marginBottom: 18 }}>
+                {t.fleet.tollNote}
+              </p>
             </div>
-            <p style={{ fontSize: '0.78rem', color: '#94a3b8', marginBottom: 18 }}>
-              {t.fleet.tollNote}
-            </p>
-          </div>
 
-          <button
-            type="button"
-            className="btn btn-primary"
-            style={{ width: '100%' }}
-            disabled={!estimate}
-            onClick={() =>
-              estimate &&
-              onBookVehicle({
-                bookingType: 'vehicle',
-                itemId: estimate.vehicleId,
-                itemName: `${pick(estimate.vehicleName)} (${calcForm.tripType}, ${calcForm.days}d, ${estimate.billableKm}km)`,
-                estimatedAmount: estimate.totalEstimate,
-              })
-            }
-          >
-            <CheckCircle2 size={18} />
-            {t.fleet.bookWithEstimate}
-          </button>
+            <button
+              type="button"
+              className="btn btn-primary"
+              style={{ width: '100%' }}
+              disabled={!estimate}
+              onClick={() =>
+                estimate &&
+                onBookVehicle({
+                  bookingType: 'vehicle',
+                  itemId: estimate.vehicleId,
+                  itemName: `${pick(estimate.vehicleName)} (${calcForm.tripType}, ${calcForm.days}d, ${estimate.billableKm}km)`,
+                  estimatedAmount: estimate.totalEstimate,
+                })
+              }
+            >
+              <CheckCircle2 size={18} />
+              {t.fleet.bookWithEstimate}
+            </button>
+          </div>
         </div>
       </div>
-    </div>
 
-    {/* Vehicle Details & Interior Modal */}
-    <VehicleModal
-      vehicle={detailsVehicle}
-      onClose={() => setDetailsVehicle(null)}
-      onBook={onBookVehicle}
-    />
-  </section>
+      {/* Vehicle Details & Interior Modal */}
+      <VehicleModal
+        vehicle={detailsVehicle}
+        onClose={() => setDetailsVehicle(null)}
+        onBook={onBookVehicle}
+      />
+    </section>
   );
 }

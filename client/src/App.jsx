@@ -75,114 +75,114 @@ export default function App() {
         const adminUrl = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
           ? 'http://localhost:5174'
           : (import.meta.env.VITE_ADMIN_URL || 'https://balajiadmin.netlify.app/');
-        window.location.href = adminUrl;
-        return;
-      }
+    window.location.href = adminUrl;
+    return;
+  }
 
       if (hash === '#reviews' || path === '/reviews') {
-        setView('reviews');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (view === 'reviews') {
-        if (!hash && path === '/') {
-          setView('home');
-        }
-      }
-    };
-    handleRoute();
-    window.addEventListener('hashchange', handleRoute);
-    window.addEventListener('popstate', handleRoute);
-    return () => {
-      window.removeEventListener('hashchange', handleRoute);
-      window.removeEventListener('popstate', handleRoute);
-    };
+    setView('reviews');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else if (view === 'reviews') {
+    if (!hash && path === '/') {
+      setView('home');
+    }
+  }
+};
+handleRoute();
+window.addEventListener('hashchange', handleRoute);
+window.addEventListener('popstate', handleRoute);
+return () => {
+  window.removeEventListener('hashchange', handleRoute);
+  window.removeEventListener('popstate', handleRoute);
+};
   }, [view]);
 
-  const navigateTo = (newView) => {
-    setView(newView);
-    if (newView === 'reviews') {
-      window.location.hash = 'reviews';
-    } else {
-      if (window.location.hash) {
-        history.pushState(null, '', '/');
-      }
+const navigateTo = (newView) => {
+  setView(newView);
+  if (newView === 'reviews') {
+    window.location.hash = 'reviews';
+  } else {
+    if (window.location.hash) {
+      history.pushState(null, '', '/');
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
 
-  const handleQuickSearch = ({ search, category }) => {
-    setFilters((prev) => ({ ...prev, search, category }));
-  };
+const handleQuickSearch = ({ search, category }) => {
+  setFilters((prev) => ({ ...prev, search, category }));
+};
 
-  return (
-    <div className="app-root">
-      <Navbar view={view} setView={navigateTo} onOpenBooking={setBookingTarget} />
+return (
+  <div className="app-root">
+    <Navbar view={view} setView={navigateTo} onOpenBooking={setBookingTarget} />
 
-      {view === 'reviews' ? (
-        <AllReviewsPage
+    {view === 'reviews' ? (
+      <AllReviewsPage
+        reviews={reviews}
+        packages={packages}
+        onBack={() => navigateTo('home')}
+        onReviewAdded={(rev) => setReviews((prev) => [rev, ...prev])}
+        onToast={showToast}
+      />
+    ) : (
+      <main>
+        <Hero onQuickSearch={handleQuickSearch} />
+
+        <TourPackages
+          packages={packages}
+          loading={packagesLoading}
+          filters={filters}
+          setFilters={setFilters}
+          onSelectPackage={setSelectedPackage}
+          onBookPackage={setBookingTarget}
+        />
+
+        <FleetSection vehicles={vehicles} onBookVehicle={setBookingTarget} />
+
+        <GalleryAndReviews
           reviews={reviews}
           packages={packages}
-          onBack={() => navigateTo('home')}
           onReviewAdded={(rev) => setReviews((prev) => [rev, ...prev])}
           onToast={showToast}
+          onViewAllReviews={() => navigateTo('reviews')}
         />
-      ) : (
-        <main>
-          <Hero onQuickSearch={handleQuickSearch} />
 
-          <TourPackages
-            packages={packages}
-            loading={packagesLoading}
-            filters={filters}
-            setFilters={setFilters}
-            onSelectPackage={setSelectedPackage}
-            onBookPackage={setBookingTarget}
-          />
+        <ContactSection onToast={showToast} />
+      </main>
+    )}
 
-          <FleetSection vehicles={vehicles} onBookVehicle={setBookingTarget} />
+    <Footer onNavigateAdmin={() => navigateTo('admin')} />
 
-          <GalleryAndReviews
-            reviews={reviews}
-            packages={packages}
-            onReviewAdded={(rev) => setReviews((prev) => [rev, ...prev])}
-            onToast={showToast}
-            onViewAllReviews={() => navigateTo('reviews')}
-          />
+    <PackageModal
+      pkg={selectedPackage}
+      onClose={() => setSelectedPackage(null)}
+      onBook={(target) => setBookingTarget(target)}
+    />
 
-          <ContactSection onToast={showToast} />
-        </main>
-      )}
+    <BookingModal
+      bookingTarget={bookingTarget}
+      onClose={() => setBookingTarget(null)}
+      onSuccess={(saved) => showToast(`Booking ${saved.id} submitted!`)}
+    />
 
-      <Footer onNavigateAdmin={() => navigateTo('admin')} />
+    <a
+      href="https://wa.me/918824853820?text=Namaste%20Balaji%20Tour%20%26%20Travels!%20I%20want%20to%20plan%20a%20trip."
+      target="_blank"
+      rel="noreferrer"
+      className="floating-whatsapp"
+      aria-label="WhatsApp Chat"
+      title="Chat on WhatsApp"
+    >
+      <MessageCircle size={28} />
+    </a>
 
-      <PackageModal
-        pkg={selectedPackage}
-        onClose={() => setSelectedPackage(null)}
-        onBook={(target) => setBookingTarget(target)}
-      />
-
-      <BookingModal
-        bookingTarget={bookingTarget}
-        onClose={() => setBookingTarget(null)}
-        onSuccess={(saved) => showToast(`Booking ${saved.id} submitted!`)}
-      />
-
-      <a
-        href="https://wa.me/918824853820?text=Namaste%20Balaji%20Tour%20%26%20Travels!%20I%20want%20to%20plan%20a%20trip."
-        target="_blank"
-        rel="noreferrer"
-        className="floating-whatsapp"
-        aria-label="WhatsApp Chat"
-        title="Chat on WhatsApp"
-      >
-        <MessageCircle size={28} />
-      </a>
-
-      {toast && (
-        <div className="toast">
-          <CheckCircle2 size={18} color="#fbbf24" />
-          <span>{toast}</span>
-        </div>
-      )}
-    </div>
-  );
+    {toast && (
+      <div className="toast">
+        <CheckCircle2 size={18} color="#fbbf24" />
+        <span>{toast}</span>
+      </div>
+    )}
+  </div>
+);
 }

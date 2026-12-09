@@ -116,21 +116,21 @@ export default function VehicleModal({ vehicle, onClose, onBook }) {
 
   const amenities = isHindi
     ? [
-        'सवारी के लिए स्वच्छ आरामदायक सीटें',
-        'चिल्ड एसी (Dual AC Blower)',
-        'मोबाइल फास्ट यूएसबी चार्जिंग पोर्ट',
-        'सैनिटाइज्ड केबिन और फ्रेश खुशबू',
-        'बड़ा लगेज स्पेस व बूट स्पेस',
-        'हाईवे व हिल्स पर सुगम सुरक्षित ड्राइव',
-      ]
+      'सवारी के लिए स्वच्छ आरामदायक सीटें',
+      'चिल्ड एसी (Dual AC Blower)',
+      'मोबाइल फास्ट यूएसबी चार्जिंग पोर्ट',
+      'सैनिटाइज्ड केबिन और फ्रेश खुशबू',
+      'बड़ा लगेज स्पेस व बूट स्पेस',
+      'हाईवे व हिल्स पर सुगम सुरक्षित ड्राइव',
+    ]
     : [
-        'Clean & sanitized comfortable seats',
-        'Chilled Dual AC with rear vents',
-        'USB fast mobile charging ports',
-        'Sanitized cabin & fresh ambient air',
-        'Spacious boot space & luggage carrier',
-        'Smooth highway & mountain hill driving',
-      ];
+      'Clean & sanitized comfortable seats',
+      'Chilled Dual AC with rear vents',
+      'USB fast mobile charging ports',
+      'Sanitized cabin & fresh ambient air',
+      'Spacious boot space & luggage carrier',
+      'Smooth highway & mountain hill driving',
+    ];
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
