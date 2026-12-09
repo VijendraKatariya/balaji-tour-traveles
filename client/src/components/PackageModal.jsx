@@ -1,6 +1,7 @@
 import React from 'react';
 import { X, MapPin, Clock, Star, CheckCircle2, CalendarCheck } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { resolveImageUrl } from '../services/api';
 
 export default function PackageModal({ pkg, onClose, onBook }) {
   const { t, pick } = useLanguage();
@@ -38,7 +39,7 @@ export default function PackageModal({ pkg, onClose, onBook }) {
         <div className="modal-body">
           <div style={{ borderRadius: 14, overflow: 'hidden', height: 240, marginBottom: 20 }}>
             <img
-              src={pkg.image}
+              src={resolveImageUrl(pkg.image)}
               alt={pick(pkg.title)}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               onError={(e) => {

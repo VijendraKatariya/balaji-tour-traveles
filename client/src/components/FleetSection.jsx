@@ -19,7 +19,7 @@ import {
   Eye,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { api } from '../services/api';
+import { api, resolveImageUrl } from '../services/api';
 import VehicleModal from './VehicleModal';
 
 const VEHICLE_TYPES = ['all', 'sedan', 'suv', 'traveller', 'bus'];
@@ -63,7 +63,7 @@ export default function FleetSection({ vehicles, onBookVehicle }) {
 
   const getVehicleImage = (v) => {
     if (!v) return '/images/fleet-swift.jpg';
-    if (v.image && v.image.trim() !== '') return v.image;
+    if (v.image && v.image.trim() !== '') return resolveImageUrl(v.image);
     const type = (v.type || '').toLowerCase();
     const name = (v.name?.en || v.name || '').toLowerCase();
     if (name.includes('thar')) return '/images/fleet-thar.jpg';

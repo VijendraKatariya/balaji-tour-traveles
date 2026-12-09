@@ -17,6 +17,7 @@ import {
   Check,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { resolveImageUrl } from '../services/api';
 
 export const getVehicleGallery = (vehicle) => {
   if (!vehicle) {
@@ -31,11 +32,12 @@ export const getVehicleGallery = (vehicle) => {
 
   const type = (vehicle.type || '').toLowerCase();
   const name = (vehicle.name?.en || vehicle.name || '').toLowerCase();
+  const extImg = vehicle.image ? resolveImageUrl(vehicle.image) : '';
 
   // 1. Luxury Bus Coach
   if (type === 'bus' || name.includes('bus') || name.includes('coach')) {
     return {
-      exterior: vehicle.image || '/images/fleet-bus.jpg',
+      exterior: extImg || '/images/fleet-bus.jpg',
       interior: '/images/interior-bus.jpg',
       dashboard: '/images/dashboard-bus.jpg',
       interiorFallback: '/images/interior-bus.jpg',
@@ -46,7 +48,7 @@ export const getVehicleGallery = (vehicle) => {
   // 2. SUV (Toyota Innova Crysta) - Car 2
   if (type === 'suv' || name.includes('suv') || name.includes('innova')) {
     return {
-      exterior: vehicle.image || '/images/fleet-innova.jpg',
+      exterior: extImg || '/images/fleet-innova.jpg',
       interior: '/images/interior-innova.jpg',
       dashboard: '/images/dashboard-innova.jpg',
       interiorFallback: '/images/interior-innova.jpg',
@@ -57,7 +59,7 @@ export const getVehicleGallery = (vehicle) => {
   // 3. Force Trax Cruiser (10-13 Seater) - Car 3
   if (type === 'traveller' || name.includes('traveller') || name.includes('force') || name.includes('cruiser')) {
     return {
-      exterior: vehicle.image || '/images/fleet-force.jpg',
+      exterior: extImg || '/images/fleet-force.jpg',
       interior: '/images/interior-force.jpg',
       dashboard: '/images/dashboard-force.jpg',
       interiorFallback: '/images/interior-force.jpg',
@@ -67,7 +69,7 @@ export const getVehicleGallery = (vehicle) => {
 
   if (name.includes('thar')) {
     return {
-      exterior: vehicle.image || '/images/fleet-thar.jpg',
+      exterior: extImg || '/images/fleet-thar.jpg',
       interior: '/images/interior-innova.jpg',
       dashboard: '/images/dashboard-swift.jpg',
       interiorFallback: '/images/interior-innova.jpg',
@@ -77,7 +79,7 @@ export const getVehicleGallery = (vehicle) => {
 
   // 4. Sedan (Maruti Swift Dzire AC Sedan) - Car 1
   return {
-    exterior: vehicle.image || '/images/fleet-swift.jpg',
+    exterior: extImg || '/images/fleet-swift.jpg',
     interior: '/images/interior-swift.jpg',
     dashboard: '/images/dashboard-swift.jpg',
     interiorFallback: '/images/interior-swift.jpg',

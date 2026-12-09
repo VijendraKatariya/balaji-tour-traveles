@@ -1,6 +1,7 @@
 import React from 'react';
 import { MapPin, Clock, Star, CheckCircle2, Search, RotateCcw, Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { resolveImageUrl } from '../services/api';
 
 const CATEGORIES = ['all', 'pilgrimage', 'heritage', 'hills', 'beach'];
 
@@ -132,7 +133,7 @@ export default function TourPackages({
                 <article key={pkg.id} className="package-card">
                   <div className="card-media">
                     <img
-                      src={pkg.image}
+                      src={resolveImageUrl(pkg.image)}
                       alt={pick(pkg.title)}
                       onError={(e) => {
                         e.currentTarget.src = '/images/tour-pilgrimage.jpg';

@@ -390,7 +390,7 @@ export default function App() {
   // Client URL for previewing website
   const clientWebsiteUrl = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
     ? 'http://localhost:5173'
-    : '/';
+    : (import.meta.env.VITE_CLIENT_URL || 'https://balajitourndtravels.netlify.app/');
 
   // ==================== AUTHENTICATION SCREEN ====================
   if (!authenticated) {

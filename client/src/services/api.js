@@ -31,6 +31,18 @@ export function getConfiguredApiUrl() {
   return '';
 }
 
+export function resolveImageUrl(src) {
+  if (!src) return '';
+  if (/^(https?:)?\/\//i.test(src) || src.startsWith('data:') || src.startsWith('blob:')) {
+    return src;
+  }
+  const base = getConfiguredApiUrl();
+  if (base && src.startsWith('/images/upload-')) {
+    return `${base.replace(/\/$/, '')}${src}`;
+  }
+  return src;
+}
+
 async function request(endpoint, options = {}) {
   const base = normalizeBaseUrl(getConfiguredApiUrl());
   const url = `${base}${endpoint}`;

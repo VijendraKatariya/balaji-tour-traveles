@@ -74,7 +74,7 @@ export default function App() {
       if (hash === '#admin' || path === '/admin' || path.startsWith('/admin')) {
         const adminUrl = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
           ? 'http://localhost:5174'
-          : '/admin';
+          : (import.meta.env.VITE_ADMIN_URL || 'https://balajiadmin.netlify.app/');
         window.location.href = adminUrl;
         return;
       }
