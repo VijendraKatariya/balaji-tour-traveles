@@ -38,7 +38,7 @@ export default function App() {
     setPackagesLoading(true);
     try {
       const data = await api.getPackages(filters);
-      setPackages(data);
+      setPackages(Array.isArray(data) ? data : []);
     } catch (err) {
       showToast(err.message);
     } finally {
@@ -49,8 +49,8 @@ export default function App() {
   const fetchInitialData = useCallback(async () => {
     try {
       const [vehs, revs] = await Promise.all([api.getVehicles(), api.getReviews()]);
-      setVehicles(vehs);
-      setReviews(revs);
+      setVehicles(Array.isArray(vehs) ? vehs : []);
+      setReviews(Array.isArray(revs) ? revs : []);
     } catch (err) {
       showToast(err.message);
     }

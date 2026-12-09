@@ -1,20 +1,52 @@
-const rawApiUrl = import.meta.env.VITE_API_URL?.trim();
-const API_BASE = rawApiUrl
-  ? rawApiUrl.endsWith('/api')
-    ? rawApiUrl
-    : `${rawApiUrl.replace(/\/$/, '')}/api`
-  : '/api';
+const STORAGE_KEY = 'balaji_api_url';
+
+function normalizeBaseUrl(raw) {
+  const clean = (raw || '').trim();
+  if (!clean) return '/api';
+  if (clean.endsWith('/api')) return clean;
+  return `${clean.replace(/\/+$/, '')}/api`;
+}
+
+export function getConfiguredApiUrl() {
+  if (typeof window !== 'undefined') {
+    const params = new URLSearchParams(window.location.search);
+    const qp = params.get('api');
+    if (qp && qp.trim()) {
+      localStorage.setItem(STORAGE_KEY, qp.trim());
+    }
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved && saved.trim()) return saved.trim();
+  }
+  return import.meta.env.VITE_API_URL?.trim() || '';
+}
 
 async function request(endpoint, options = {}) {
-  const res = await fetch(`${API_BASE}${endpoint}`, {
-    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
-    ...options,
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(data.error || 'Something went wrong');
-  }
-  return data;
+    const base = normalizeBaseUrl(getConfiguredApiUrl());
+    const url = `${base}${endpoint}`;
+
+    let res;
+    try {
+      res = await fetch(url, {
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        ...options,
+      });
+    } catch(err) {
+      throw new Error('Backend server se connect nahi ho pa raha hai.');
+    }
+
+  const contentType = (res.headers.get('content-type') || '').toLowerCase();
+    if(!contentType.includes('application/json')) {
+      throw new Error('Backend API URL set nahi hai (HTML mila).');
+}
+
+const data = await res.json().catch(() => {
+  throw new Error('Invalid JSON response from server');
+});
+
+if (!res.ok) {
+  throw new Error(data?.error || 'Something went wrong');
+}
+return data;
 }
 
 export const api = {
