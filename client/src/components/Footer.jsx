@@ -1,5 +1,5 @@
 import React from 'react';
-import { Compass, Phone, Mail, MapPin } from 'lucide-react';
+import { Phone, Mail, MapPin } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function Footer({ onNavigateAdmin }) {
@@ -12,7 +12,11 @@ export default function Footer({ onNavigateAdmin }) {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
               <div className="brand-mark">
-                <Compass size={22} />
+                <img
+                  src="/images/balaji-logo.jpg"
+                  alt={t.brand}
+                  className="brand-mark-img"
+                />
               </div>
               <div>
                 <strong style={{ color: '#fff', fontSize: '1.15rem', display: 'block' }}>

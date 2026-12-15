@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Compass, Menu, X, Languages, ShieldCheck, ArrowLeft, PhoneCall } from 'lucide-react';
+import { Menu, X, Languages, ShieldCheck, ArrowLeft, PhoneCall } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function Navbar({ view, setView, onOpenBooking }) {
@@ -36,7 +36,11 @@ export default function Navbar({ view, setView, onOpenBooking }) {
           }}
         >
           <div className="brand-mark">
-            <Compass size={24} />
+            <img
+              src="/images/balaji-logo.jpg"
+              alt={t.brand}
+              className="brand-mark-img"
+            />
           </div>
           <div className="brand-text">
             <strong>{t.brand}</strong>
