@@ -420,7 +420,7 @@
       },
       "seats": 13,
       "luggage": 10,
-      "ratePerKm": 20,
+      "ratePerKm": 18,
       "driverAllowance": 400,
       "minKmPerDay": 250,
       "availableCount": 3,

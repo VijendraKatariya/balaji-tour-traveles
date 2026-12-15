@@ -49,18 +49,32 @@ export default function FleetSection({ vehicles, onBookVehicle }) {
   }, [vehicles, calcForm.vehicleId]);
 
   useEffect(() => {
-    if (!calcForm.vehicleId) return;
-    let active = true;
-    api
-      .estimateFare(calcForm)
-      .then((res) => {
-        if (active) setEstimate(res);
-      })
-      .catch(() => { });
-    return () => {
-      active = false;
-    };
-  }, [calcForm]);
+    if (!calcForm.vehicleId || vehicles.length === 0) return;
+    const vehicle = vehicles.find((v) => v.id === calcForm.vehicleId) || vehicles[0];
+    if (!vehicle) return;
+
+    const safeDist = Math.max(1, Number(calcForm.distanceKm) || 1);
+    const safeDays = Math.max(0, Number(calcForm.days) || 0);
+    const ratePerKm = Number(vehicle.ratePerKm) || 0;
+    const allowancePerDay = Number(vehicle.driverAllowance) || 0;
+
+    const billableKm = calcForm.tripType === 'roundtrip' ? safeDist * 2 : safeDist;
+    const baseFare = Math.round(billableKm * ratePerKm);
+    const driverAllowance = allowancePerDay * safeDays;
+    const totalEstimate = baseFare + driverAllowance;
+
+    setEstimate({
+      vehicleId: vehicle.id,
+      vehicleName: vehicle.name,
+      tripType: calcForm.tripType,
+      days: safeDays,
+      billableKm,
+      ratePerKm,
+      baseFare,
+      driverAllowance,
+      totalEstimate,
+    });
+  }, [calcForm, vehicles]);
 
   const getVehicleImage = (v) => {
     if (!v) return '/images/fleet-swift.jpg';
@@ -417,13 +431,23 @@ export default function FleetSection({ vehicles, onBookVehicle }) {
                 <label>{t.fleet.distance}</label>
                 <input
                   type="number"
-                  min="50"
+                  min="1"
                   max="5000"
-                  step="10"
+                  step="1"
                   className="input-control"
                   value={calcForm.distanceKm}
-                  onChange={(e) =>
-                    setCalcForm((p) => ({ ...p, distanceKm: Math.max(50, Number(e.target.value)) }))
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setCalcForm((p) => ({
+                      ...p,
+                      distanceKm: val === '' ? '' : Math.max(1, Number(val)),
+                    }));
+                  }}
+                  onBlur={() =>
+                    setCalcForm((p) => ({
+                      ...p,
+                      distanceKm: Math.max(1, Number(p.distanceKm) || 1),
+                    }))
                   }
                 />
               </div>
@@ -432,12 +456,22 @@ export default function FleetSection({ vehicles, onBookVehicle }) {
                 <label>{t.fleet.days}</label>
                 <input
                   type="number"
-                  min="1"
+                  min="0"
                   max="30"
                   className="input-control"
                   value={calcForm.days}
-                  onChange={(e) =>
-                    setCalcForm((p) => ({ ...p, days: Math.max(1, Number(e.target.value)) }))
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setCalcForm((p) => ({
+                      ...p,
+                      days: val === '' ? '' : Math.max(0, Number(val)),
+                    }));
+                  }}
+                  onBlur={() =>
+                    setCalcForm((p) => ({
+                      ...p,
+                      days: Math.max(0, Number(p.days) || 0),
+                    }))
                   }
                 />
               </div>
@@ -463,7 +497,7 @@ export default function FleetSection({ vehicles, onBookVehicle }) {
               </div>
               <div className="calc-row">
                 <span>
-                  {t.fleet.driverAllowance} ({calcForm.days} {t.fleet.day})
+                  {t.fleet.driverAllowance} ({calcForm.days || 0} {t.fleet.day})
                 </span>
                 <strong>₹{estimate ? estimate.driverAllowance.toLocaleString('en-IN') : '0'}</strong>
               </div>
@@ -482,29 +516,35 @@ export default function FleetSection({ vehicles, onBookVehicle }) {
               className="btn btn-primary"
               style={{ width: '100%' }}
               disabled={!estimate}
-              onClick={() =>
-                estimate &&
-                onBookVehicle({
-                  bookingType: 'vehicle',
-                  itemId: estimate.vehicleId,
-                  itemName: `${pick(estimate.vehicleName)} (${calcForm.tripType}, ${calcForm.days}d, ${estimate.billableKm}km)`,
-                  estimatedAmount: estimate.totalEstimate,
-                })
-              }
-            >
-              <CheckCircle2 size={18} />
-              {t.fleet.bookWithEstimate}
-            </button>
-          </div>
+                onClick={() => {
+                  if (!estimate) return;
+                  const selectedVehicle = vehicles.find((v) => v.id === estimate.vehicleId);
+                  onBookVehicle({
+                    bookingType: 'vehicle',
+                    itemId: estimate.vehicleId,
+                    itemName: `${pick(estimate.vehicleName)} (${calcForm.tripType}, ${calcForm.days || 0}d, ${estimate.billableKm}km)`,
+                    vehicle: selectedVehicle,
+                    ratePerKm: estimate.ratePerKm,
+                    driverAllowance: selectedVehicle?.driverAllowance,
+                    minKmPerDay: selectedVehicle?.minKmPerDay,
+                    days: Number(calcForm.days) || 0,
+                    estimatedAmount: estimate.totalEstimate,
+            });
+            }}
+          >
+            <CheckCircle2 size={18} />
+            {t.fleet.bookWithEstimate}
+          </button>
         </div>
       </div>
+    </div>
 
-      {/* Vehicle Details & Interior Modal */}
-      <VehicleModal
-        vehicle={detailsVehicle}
-        onClose={() => setDetailsVehicle(null)}
-        onBook={onBookVehicle}
-      />
-    </section>
-  );
+    {/* Vehicle Details & Interior Modal */ }
+  <VehicleModal
+    vehicle={detailsVehicle}
+    onClose={() => setDetailsVehicle(null)}
+    onBook={onBookVehicle}
+  />
+  </section >
+);
 }
