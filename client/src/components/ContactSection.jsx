@@ -96,7 +96,7 @@ export default function ContactSection({ onToast }) {
                     {t.contact.callUs}
                   </span>
                   <strong style={{ display: 'block', fontSize: '1.1rem', color: 'var(--navy)' }}>
-                    <a href="tel:+919829000000">+91 98290 00000</a>
+                    <a href="tel:+918824853820">+91 8824853820</a>
                   </strong>
                 </div>
               </div>
@@ -111,7 +111,7 @@ export default function ContactSection({ onToast }) {
                   </span>
                   <strong style={{ display: 'block', fontSize: '1.05rem', color: 'var(--navy)' }}>
                     <a
-                      href="https://wa.me/919829000000?text=Namaste%20Balaji%20Tour%20%26%20Travels!"
+                      href="https://wa.me/918824853820?text=Namaste%20Balaji%20Tour%20%26%20Travels!"
                       target="_blank"
                       rel="noreferrer"
                     >
@@ -194,7 +194,7 @@ export default function ContactSection({ onToast }) {
                   className="input-control"
                   value={form.phone}
                   onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value.replace(/\D/g, '').slice(0, 10) }))}
-                  placeholder="e.g. 9829012345"
+                  placeholder="e.g. 8824853820"
                 />
               </div>
             </div>
