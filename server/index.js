@@ -439,16 +439,16 @@ app.post('/api/fare-estimate', asyncHandler(async (req, res) => {
 }));
 
 // All-India Places Autocomplete API
-app.get('/api/places/autocomplete', (req, res) => {
+app.get('/api/places/autocomplete', asyncHandler(async (req, res) => {
     const q = req.query.q || '';
-    const list = searchLocations(q);
+    const list = await searchLocations(q);
     res.json(list);
-});
+}));
 
 // All-India Route Distance, Time & Dynamic Fare Calculation API
 app.post('/api/route-calculate', asyncHandler(async (req, res) => {
-    const { from = 'Jaipur', to = 'Delhi', ratePerKm = 12, tripType = 'roundtrip', days = 1, driverAllowance = DEFAULT_DRIVER_ALLOWANCE, minKmPerDay = DEFAULT_MIN_KM_PER_DAY } = req.body;
-    const route = await calculateRouteDistance(from, to);
+    const { from = 'Jaipur', to = 'Delhi', fromCoords = null, toCoords = null, ratePerKm = 12, tripType = 'roundtrip', days = 1, driverAllowance = DEFAULT_DRIVER_ALLOWANCE, minKmPerDay = DEFAULT_MIN_KM_PER_DAY } = req.body;
+    const route = await calculateRouteDistance(from, to, { fromCoords, toCoords });
 
     const safeDays = days === undefined || days === null || days === '' ? 1 : Math.max(0, Number(days) || 0);
     const safeRate = Math.max(8, Number(ratePerKm) || 12);
