@@ -343,8 +343,8 @@
       "id": "veh-1",
       "type": "sedan",
       "name": {
-        "en": "Maruti Swift Dzire AC Sedan",
-        "hi": "मारुति स्विफ्ट डिजायर एसी सेडान"
+        "en": "Maruti Swift Dzire AC",
+        "hi": "मारुति स्विफ्ट डिजायर एसी"
       },
       "seats": 4,
       "luggage": 3,
@@ -365,13 +365,11 @@
       "features": {
         "en": [
           "Clean AC Cabin",
-          "Experienced Driver",
-          "Family Swift"
+          "Experienced Driver"
         ],
         "hi": [
           "स्वच्छ एसी केबिन",
-          "अनुभवी ड्राइवर",
-          "फैमिली स्विफ्ट"
+          "अनुभवी ड्राइवर"
         ]
       }
     },
