@@ -46,14 +46,12 @@ export default function BookingModal({ bookingTarget, onClose, onSuccess }) {
 
   const resolveVehicleRate = () => {
     const explicit = Number(bookingTarget?.ratePerKm || bookingTarget?.vehicle?.ratePerKm);
+    if (explicit > 0) return explicit;
     const nameLower = `${bookingTarget?.itemName || ''} ${bookingTarget?.vehicle?.name?.en || ''}`.toLowerCase();
     const typeLower = (bookingTarget?.vehicle?.type || '').toLowerCase();
-    if (nameLower.includes('force') || nameLower.includes('trax') || nameLower.includes('cruiser') || typeLower === 'traveller') {
-      return explicit === 20 || !explicit ? 18 : explicit;
-    }
-    if (explicit > 0) return explicit;
     if (nameLower.includes('swift') || nameLower.includes('dzire') || typeLower === 'sedan') return 11;
-    if (nameLower.includes('innova') || nameLower.includes('crysta') || typeLower === 'suv') return 18;
+    if (nameLower.includes('innova') || nameLower.includes('crysta') || typeLower === 'suv') return 17;
+    if (nameLower.includes('force') || nameLower.includes('trax') || nameLower.includes('cruiser') || typeLower === 'traveller') return 20;
     if (nameLower.includes('bus') || nameLower.includes('coach') || typeLower === 'bus') return 52;
     return 15;
   };

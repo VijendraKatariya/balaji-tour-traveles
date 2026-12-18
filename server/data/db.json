@@ -366,12 +366,12 @@
         "en": [
           "Clean AC Cabin",
           "Experienced Driver",
-          "Family Sedan"
+          "Family Swift"
         ],
         "hi": [
           "स्वच्छ एसी केबिन",
           "अनुभवी ड्राइवर",
-          "फैमिली सेडान"
+          "फैमिली स्विफ्ट"
         ]
       }
     },
@@ -384,7 +384,7 @@
       },
       "seats": 7,
       "luggage": 5,
-      "ratePerKm": 18,
+      "ratePerKm": 17,
       "driverAllowance": 400,
       "minKmPerDay": 250,
       "availableCount": 4,
@@ -420,7 +420,7 @@
       },
       "seats": 13,
       "luggage": 10,
-      "ratePerKm": 18,
+      "ratePerKm": 20,
       "driverAllowance": 400,
       "minKmPerDay": 250,
       "availableCount": 3,

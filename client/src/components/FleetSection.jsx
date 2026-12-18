@@ -292,9 +292,14 @@ export default function FleetSection({ vehicles, onBookVehicle }) {
                           <span>{currentVehicle.driverName} (★ {currentVehicle.rating || 4.9})</span>
                         </span>
                       )}
-                      <span className="feature-chip">Clean AC Cabin</span>
-                      <span className="feature-chip">Experienced Driver</span>
-                      <span className="feature-chip">Family Sedan</span>
+                      {(pick(currentVehicle.features) && Array.isArray(pick(currentVehicle.features)) && pick(currentVehicle.features).length > 0
+                        ? pick(currentVehicle.features).slice(0, 3)
+                        : ['Clean AC Cabin', 'Experienced Driver', 'Family Swift']
+                      ).map((feat, idx) => (
+                        <span className="feature-chip" key={idx}>
+                          {feat === 'Family Sedan' ? 'Family Swift' : feat}
+                        </span>
+                      ))}
                     </div>
                   </div>
 
