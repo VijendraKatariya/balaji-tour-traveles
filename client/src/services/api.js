@@ -37,8 +37,9 @@ export function resolveImageUrl(src) {
     return src;
   }
   const base = getConfiguredApiUrl();
-  if (base && src.startsWith('/images/upload-')) {
-    return `${base.replace(/\/$/, '')}${src}`;
+  if (base && (src.startsWith('/images/upload-') || src.startsWith('/api/uploads/'))) {
+    const origin = base.replace(/\/api\/?$/, '').replace(/\/+$/, '');
+    return `${origin}${src}`;
   }
   return src;
 }

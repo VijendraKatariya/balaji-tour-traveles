@@ -225,7 +225,9 @@ export default function FleetSection({ vehicles, onBookVehicle }) {
                     alt={pick(currentVehicle.name)}
                     className="car-hero-img"
                     onError={(e) => {
-                      e.currentTarget.src = '/images/fleet-swift.jpg';
+                      if (e.currentTarget.dataset.fbApplied) return;
+                      e.currentTarget.dataset.fbApplied = '1';
+                      e.currentTarget.src = getVehicleImage({ ...currentVehicle, image: '' });
                     }}
                   />
                 </div>
@@ -521,35 +523,35 @@ export default function FleetSection({ vehicles, onBookVehicle }) {
               className="btn btn-primary"
               style={{ width: '100%' }}
               disabled={!estimate}
-                onClick={() => {
-                  if (!estimate) return;
-                  const selectedVehicle = vehicles.find((v) => v.id === estimate.vehicleId);
-                  onBookVehicle({
-                    bookingType: 'vehicle',
-                    itemId: estimate.vehicleId,
-                    itemName: `${pick(estimate.vehicleName)} (${calcForm.tripType}, ${calcForm.days || 0}d, ${estimate.billableKm}km)`,
-                    vehicle: selectedVehicle,
-                    ratePerKm: estimate.ratePerKm,
-                    driverAllowance: selectedVehicle?.driverAllowance,
-                    minKmPerDay: selectedVehicle?.minKmPerDay,
-                    days: Number(calcForm.days) || 0,
-                    estimatedAmount: estimate.totalEstimate,
-            });
-            }}
-          >
-            <CheckCircle2 size={18} />
-            {t.fleet.bookWithEstimate}
-          </button>
+              onClick={() => {
+                if (!estimate) return;
+                const selectedVehicle = vehicles.find((v) => v.id === estimate.vehicleId);
+                onBookVehicle({
+                  bookingType: 'vehicle',
+                  itemId: estimate.vehicleId,
+                  itemName: `${pick(estimate.vehicleName)} (${calcForm.tripType}, ${calcForm.days || 0}d, ${estimate.billableKm}km)`,
+                  vehicle: selectedVehicle,
+                  ratePerKm: estimate.ratePerKm,
+                  driverAllowance: selectedVehicle?.driverAllowance,
+                  minKmPerDay: selectedVehicle?.minKmPerDay,
+                  days: Number(calcForm.days) || 0,
+                  estimatedAmount: estimate.totalEstimate,
+                });
+              }}
+            >
+              <CheckCircle2 size={18} />
+              {t.fleet.bookWithEstimate}
+            </button>
+          </div>
         </div>
       </div>
-    </div>
 
-    {/* Vehicle Details & Interior Modal */ }
-  <VehicleModal
-    vehicle={detailsVehicle}
-    onClose={() => setDetailsVehicle(null)}
-    onBook={onBookVehicle}
-  />
-  </section >
-);
+      {/* Vehicle Details & Interior Modal */}
+      <VehicleModal
+        vehicle={detailsVehicle}
+        onClose={() => setDetailsVehicle(null)}
+        onBook={onBookVehicle}
+      />
+    </section >
+  );
 }

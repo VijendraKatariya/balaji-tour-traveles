@@ -258,44 +258,70 @@ app.delete('/api/packages/:id', asyncHandler(async (req, res) => {
 }));
 
 // ==================== IMAGE UPLOAD ====================
-app.post('/api/upload-image', (req, res) => {
-    try {
-        const { image, filename = 'car' } = req.body;
-        if (!image) {
-            return res.status(400).json({ error: 'Image data is required' });
-        }
-
-        if (image.startsWith('data:image/')) {
-            const matches = image.match(/^data:image\/([a-zA-Z0-9-+]+);base64,(.+)$/);
-            if (matches && matches.length === 3) {
-                const ext = matches[1] === 'jpeg' ? 'jpg' : matches[1];
-                const buffer = Buffer.from(matches[2], 'base64');
-                const safeBase = filename.toLowerCase().replace(/[^a-z0-9_-]/g, '-').slice(0, 20);
-                const cleanName = `upload-${safeBase}-${Date.now()}.${ext}`;
-
-                const publicDir = path.join(CLIENT_PUBLIC_DIR, 'images');
-                const distDir = path.join(CLIENT_DIST_DIR, 'images');
-
-                if (!fs.existsSync(publicDir)) fs.mkdirSync(publicDir, { recursive: true });
-                fs.writeFileSync(path.join(publicDir, cleanName), buffer);
-
-                if (fs.existsSync(distDir)) {
-                    fs.writeFileSync(path.join(distDir, cleanName), buffer);
-                }
-
-                return res.json({ url: `/images/${cleanName}` });
-            }
-        }
-
-        res.json({ url: image });
-    } catch (err) {
-        console.error('Image upload error:', err);
-        if (req.body.image) {
-            return res.json({ url: req.body.image });
-        }
-        res.status(500).json({ error: 'Failed to process image' });
+app.post('/api/upload-image', asyncHandler(async (req, res) => {
+    const { image, filename = 'car' } = req.body;
+    if (!image) {
+        return res.status(400).json({ error: 'Image data is required' });
     }
-});
+
+    if (image.startsWith('data:image/')) {
+        const matches = image.match(/^data:image\/([a-zA-Z0-9-+]+);base64,(.+)$/);
+        if (matches && matches.length === 3) {
+            const rawExt = matches[1].toLowerCase();
+            const ext = rawExt === 'jpeg' ? 'jpg' : rawExt;
+            const contentType = `image/${rawExt === 'jpg' ? 'jpeg' : rawExt}`;
+            const base64Data = matches[2];
+            const buffer = Buffer.from(base64Data, 'base64');
+            const safeBase = filename.toLowerCase().replace(/[^a-z0-9_-]/g, '-').slice(0, 20);
+            const cleanName = `upload-${safeBase}-${Date.now()}.${ext}`;
+
+            if (dbService.isMongo()) {
+                await dbService.db.collection('uploads').insertOne({
+                    filename: cleanName,
+                    contentType,
+                    data: base64Data,
+                    createdAt: new Date().toISOString(),
+                });
+                return res.json({ url: `/api/uploads/${cleanName}` });
+            }
+
+            const publicDir = path.join(CLIENT_PUBLIC_DIR, 'images');
+            const distDir = path.join(CLIENT_DIST_DIR, 'images');
+
+            if (!fs.existsSync(publicDir)) fs.mkdirSync(publicDir, { recursive: true });
+            fs.writeFileSync(path.join(publicDir, cleanName), buffer);
+
+            if (fs.existsSync(distDir)) {
+                fs.writeFileSync(path.join(distDir, cleanName), buffer);
+            }
+
+            return res.json({ url: `/images/${cleanName}` });
+        }
+    }
+
+    res.json({ url: image });
+}));
+
+app.get('/api/uploads/:filename', asyncHandler(async (req, res) => {
+    const cleanName = path.basename(req.params.filename || '');
+    if (!cleanName) return res.status(400).send('Invalid filename');
+
+    if (dbService.isMongo()) {
+        const doc = await dbService.db.collection('uploads').findOne({ filename: cleanName });
+        if (doc?.data) {
+            res.set('Content-Type', doc.contentType || 'image/jpeg');
+            res.set('Cache-Control', 'public, max-age=31536000');
+            return res.send(Buffer.from(doc.data, 'base64'));
+        }
+    }
+
+    const diskPath = path.join(CLIENT_PUBLIC_DIR, 'images', cleanName);
+    if (fs.existsSync(diskPath)) {
+        return res.sendFile(diskPath);
+    }
+
+    res.status(404).json({ error: 'Image not found' });
+}));
 
 // ==================== VEHICLES / FLEET ====================
 app.get('/api/vehicles', asyncHandler(async (req, res) => {
@@ -439,10 +465,10 @@ app.post('/api/fare-estimate', asyncHandler(async (req, res) => {
 }));
 
 // All-India Places Autocomplete API
-app.get('/api/places/autocomplete', asyncHandler(async (req, res) => {
-    const q = req.query.q || '';
-    const list = await searchLocations(q);
-    res.json(list);
+    app.get('/api/places/autocomplete', asyncHandler(async (req, res) => {
+        const q = req.query.q || '';
+        const list = await searchLocations(q);
+        res.json(list);
 }));
 
 // All-India Route Distance, Time & Dynamic Fare Calculation API

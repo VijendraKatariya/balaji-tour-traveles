@@ -23,6 +23,7 @@ export const getVehicleGallery = (vehicle) => {
   if (!vehicle) {
     return {
       exterior: '/images/fleet-swift.jpg',
+      exteriorFallback: '/images/fleet-swift.jpg',
       interior: '/images/interior-swift.jpg',
       dashboard: '/images/dashboard-swift.jpg',
       interiorFallback: '/images/interior-swift.jpg',
@@ -38,6 +39,7 @@ export const getVehicleGallery = (vehicle) => {
   if (type === 'bus' || name.includes('bus') || name.includes('coach')) {
     return {
       exterior: extImg || '/images/fleet-bus.jpg',
+      exteriorFallback: '/images/fleet-bus.jpg',
       interior: '/images/interior-bus.jpg',
       dashboard: '/images/dashboard-bus.jpg',
       interiorFallback: '/images/interior-bus.jpg',
@@ -49,6 +51,7 @@ export const getVehicleGallery = (vehicle) => {
   if (type === 'suv' || name.includes('suv') || name.includes('innova')) {
     return {
       exterior: extImg || '/images/fleet-innova.jpg',
+      exteriorFallback: '/images/fleet-innova.jpg',
       interior: '/images/interior-innova.jpg',
       dashboard: '/images/dashboard-innova.jpg',
       interiorFallback: '/images/interior-innova.jpg',
@@ -60,6 +63,7 @@ export const getVehicleGallery = (vehicle) => {
   if (type === 'traveller' || name.includes('traveller') || name.includes('force') || name.includes('cruiser')) {
     return {
       exterior: extImg || '/images/fleet-force.jpg',
+      exteriorFallback: '/images/fleet-force.jpg',
       interior: '/images/interior-force.jpg',
       dashboard: '/images/dashboard-force.jpg',
       interiorFallback: '/images/interior-force.jpg',
@@ -70,6 +74,7 @@ export const getVehicleGallery = (vehicle) => {
   if (name.includes('thar')) {
     return {
       exterior: extImg || '/images/fleet-thar.jpg',
+      exteriorFallback: '/images/fleet-thar.jpg',
       interior: '/images/interior-innova.jpg',
       dashboard: '/images/dashboard-swift.jpg',
       interiorFallback: '/images/interior-innova.jpg',
@@ -77,9 +82,10 @@ export const getVehicleGallery = (vehicle) => {
     };
   }
 
-  // 4. Sedan (Maruti Swift Dzire AC Sedan) - Car 1
+  // 4. Sedan (Maruti Swift Dzire AC) - Car 1
   return {
     exterior: extImg || '/images/fleet-swift.jpg',
+    exteriorFallback: '/images/fleet-swift.jpg',
     interior: '/images/interior-swift.jpg',
     dashboard: '/images/dashboard-swift.jpg',
     interiorFallback: '/images/interior-swift.jpg',
@@ -106,7 +112,7 @@ export default function VehicleModal({ vehicle, onClose, onBook }) {
   const getActiveFallbackSrc = () => {
     if (activePhotoTab === 'interior') return gallery.interiorFallback;
     if (activePhotoTab === 'dashboard') return gallery.dashboardFallback;
-    return gallery.exterior || '/images/fleet-swift.jpg';
+    return gallery.exteriorFallback || '/images/fleet-swift.jpg';
   };
 
   const vehicleName = pick(vehicle.name) || 'Vehicle';
@@ -178,10 +184,13 @@ export default function VehicleModal({ vehicle, onClose, onBook }) {
           <div className="vehicle-gallery-section">
             <div className="vehicle-main-display">
               <img
+                key={`${vehicle.id}-${activePhotoTab}`}
                 src={getActivePhotoSrc()}
                 alt={`${vehicleName} ${activePhotoTab}`}
                 className="vehicle-showcase-img"
                 onError={(e) => {
+                  if (e.currentTarget.dataset.fbApplied) return;
+                  e.currentTarget.dataset.fbApplied = '1';
                   e.currentTarget.src = getActiveFallbackSrc();
                 }}
               />
